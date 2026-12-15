@@ -1,5 +1,7 @@
 # Pacer
 
+[![Tests](https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
+
 **See your Claude Pro/Max usage limits at a glance: menu bar, dashboard and desktop widgets for macOS.**
 
 Pacer shows your 5-hour session and weekly limits, when they reset, how fast you're using them, and whether you're on pace to run out before the reset.
