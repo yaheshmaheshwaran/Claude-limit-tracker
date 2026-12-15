@@ -1,0 +1,18 @@
+// Signing configuration for Claude Pulse (automatic signing with your Apple Development team).
+DEVELOPMENT_TEAM = SYFN8ZQGV3
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+APP_GROUP_ID = SYFN8ZQGV3.com.yahesh.claudepulse
+
+// Release builds are what users download: no debugger-attach entitlement
+// (get-task-allow), and a secure timestamp so the signature outlives the certificate.
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release] = NO
+OTHER_CODE_SIGN_FLAGS[config=Release] = --timestamp
+
+// Release builds must not reveal the machine they were built on (home folder,
+// user name, source paths): strip debug symbols from the shipped binaries
+// (the dSYM stays in DerivedData) and record source paths relative to the project.
+DEPLOYMENT_POSTPROCESSING[config=Release] = YES
+STRIP_INSTALLED_PRODUCT[config=Release] = YES
+STRIP_STYLE[config=Release] = all
+OTHER_SWIFT_FLAGS[config=Release] = $(inherited) -file-prefix-map "$(SRCROOT)=." -file-prefix-map "$(OBJROOT)=obj"

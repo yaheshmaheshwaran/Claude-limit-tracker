@@ -1,0 +1,794 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1730B07BCAFEABBBA8DDCBCD = {
+			isa = PBXBuildFile;
+			fileRef = 78D3744F69CDF987DA11C08B;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		1D41352E26B978D9EF020270 = {
+			isa = PBXBuildFile;
+			fileRef = ED779BCEA7D641241A5D6E50;
+		};
+		20CABF94530D5603352E61BA = {
+			isa = PBXBuildFile;
+			fileRef = D9D9E9C659B1446F1AD65641;
+		};
+		279F19B65C03952C91C4B982 = {
+			isa = PBXBuildFile;
+			fileRef = C5AC4E2181FA290E28B14EE4;
+		};
+		289970AA8AB4971233D9EBEC = {
+			isa = PBXBuildFile;
+			fileRef = 5C16BBA6813BF1772B0C4667;
+		};
+		2AEEE6ABD8641E9FBDD2DF3C = {
+			isa = PBXBuildFile;
+			fileRef = FE13E73A5D4C3552C0A85511;
+		};
+		2DF89D1B81C318008AC3A2FE = {
+			isa = PBXBuildFile;
+			fileRef = 7AB908256FCD7AF814885FBE;
+		};
+		3CAFF7824EF2738FEE7A9774 = {
+			isa = PBXBuildFile;
+			fileRef = 688F7D62230C481D52DC87AD;
+		};
+		43D894FEC4AFA7C2BFE7D0A0 = {
+			isa = PBXBuildFile;
+			fileRef = CE38DD0D2F9E3D43AA5BBEFF;
+		};
+		474C2C65973EA0EC38CC3438 = {
+			isa = PBXBuildFile;
+			fileRef = 123EBB37ED33A441CF70360B;
+		};
+		5027EB74D6545F9C7E02B40D = {
+			isa = PBXBuildFile;
+			fileRef = 123EBB37ED33A441CF70360B;
+		};
+		51FDE3081BF6DC18348AE1A7 = {
+			isa = PBXBuildFile;
+			fileRef = CE38DD0D2F9E3D43AA5BBEFF;
+		};
+		52FE6FA089537A4C0D83EE75 = {
+			isa = PBXBuildFile;
+			fileRef = 8024469B9ECAD2AE1C3FDE18;
+		};
+		5D8F3CE9901872A9E3FE4C0E = {
+			isa = PBXBuildFile;
+			fileRef = 6A5A953A176455FF66775A68;
+		};
+		5E98B93DB01EB6D7CCC38A01 = {
+			isa = PBXBuildFile;
+			fileRef = 93F6A648FF53EF520A4E1432;
+		};
+		75984C0373BD5BD63F2CC991 = {
+			isa = PBXBuildFile;
+			fileRef = ED339E5821F3785612BB5EC9;
+		};
+		7674AE9DE101459DAFDE1031 = {
+			isa = PBXBuildFile;
+			fileRef = D1CE6EE0491FDF891B3E5A56;
+		};
+		7EE7D167FD67608AB21B8966 = {
+			isa = PBXBuildFile;
+			fileRef = FE13E73A5D4C3552C0A85511;
+		};
+		86BD919CC6CF81F3C72B7953 = {
+			isa = PBXBuildFile;
+			fileRef = 6833F2E4163A169DCBBB8C75;
+		};
+		AFC3926CC546E4AF1FEC8F15 = {
+			isa = PBXBuildFile;
+			fileRef = C5AC4E2181FA290E28B14EE4;
+		};
+		BF7CC8601EDD5C3A0C0C717A = {
+			isa = PBXBuildFile;
+			fileRef = E6723D6C0B118B9E778288DA;
+		};
+		BF830820176551BAD67AF8F6 = {
+			isa = PBXBuildFile;
+			fileRef = 775B2F02AF32738DC235B423;
+		};
+		C7AAC4BD0D93905A6ECEA218 = {
+			isa = PBXBuildFile;
+			fileRef = 773AD532846D0697EBC681C1;
+		};
+		C87C275EB98FE01AEE71DE6C = {
+			isa = PBXBuildFile;
+			fileRef = 912F293FFBE96A6A5F62A719;
+		};
+		CBBD7DA8A5569FD3ACDBECD9 = {
+			isa = PBXBuildFile;
+			fileRef = 773AD532846D0697EBC681C1;
+		};
+		D873DAA3E8FED30BE1ACB5A8 = {
+			isa = PBXBuildFile;
+			fileRef = 3CE0E554C1A0375274E1A7C6;
+		};
+		DB97E26A99F262604627D0A6 = {
+			isa = PBXBuildFile;
+			fileRef = 6A5A953A176455FF66775A68;
+		};
+		DF019A80A0A55183C1381C94 = {
+			isa = PBXBuildFile;
+			fileRef = 3CE0E554C1A0375274E1A7C6;
+		};
+		EB807D4881C4B35AE37EE8F6 = {
+			isa = PBXBuildFile;
+			fileRef = D894FCA6EE41DF5898E8D165;
+		};
+		EC87398BB1B61CE479C1D350 = {
+			isa = PBXBuildFile;
+			fileRef = D1CE6EE0491FDF891B3E5A56;
+		};
+		F675C71A2DB8E4B1F2DB4FDC = {
+			isa = PBXBuildFile;
+			fileRef = C2E6EBF3BD90D4FCBACAF167;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1D37EB77F6F31421224BFC6A = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 27F3DE6A26110BDE6E7B283F;
+			remoteInfo = ClaudePulseWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3769550BEC446D779F5C3557 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1730B07BCAFEABBBA8DDCBCD,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		123EBB37ED33A441CF70360B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RefreshIntent.swift;
+			sourceTree = "<group>";
+		};
+		3986A145E23B55A308AE38D7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Signing.xcconfig;
+			sourceTree = "<group>";
+		};
+		3CE0E554C1A0375274E1A7C6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = UsageCharts.swift;
+			sourceTree = "<group>";
+		};
+		437D030E71BE44D29F12893E = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = ClaudePulse.entitlements;
+			sourceTree = "<group>";
+		};
+		52672FE39A75D031DD3772B4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		5C16BBA6813BF1772B0C4667 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AccountUsageClient.swift;
+			sourceTree = "<group>";
+		};
+		6833F2E4163A169DCBBB8C75 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NotificationManager.swift;
+			sourceTree = "<group>";
+		};
+		688F7D62230C481D52DC87AD = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		6A5A953A176455FF66775A68 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RecommendationEngine.swift;
+			sourceTree = "<group>";
+		};
+		737A34FC1C140D15BE298673 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = ClaudePulseWidget.entitlements;
+			sourceTree = "<group>";
+		};
+		773AD532846D0697EBC681C1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RingsView.swift;
+			sourceTree = "<group>";
+		};
+		775B2F02AF32738DC235B423 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ClaudeCodeCredentials.swift;
+			sourceTree = "<group>";
+		};
+		78D3744F69CDF987DA11C08B = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = ClaudePulseWidget.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7AB908256FCD7AF814885FBE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MenuBarView.swift;
+			sourceTree = "<group>";
+		};
+		8024469B9ECAD2AE1C3FDE18 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardView.swift;
+			sourceTree = "<group>";
+		};
+		912F293FFBE96A6A5F62A719 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = WallpaperBackdrop.swift;
+			sourceTree = "<group>";
+		};
+		93F6A648FF53EF520A4E1432 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppSettings.swift;
+			sourceTree = "<group>";
+		};
+		BF3EBA1FD7301F03B5240D69 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		C2E6EBF3BD90D4FCBACAF167 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PulseWidget.swift;
+			sourceTree = "<group>";
+		};
+		C5AC4E2181FA290E28B14EE4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Models.swift;
+			sourceTree = "<group>";
+		};
+		CE38DD0D2F9E3D43AA5BBEFF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SharedStore.swift;
+			sourceTree = "<group>";
+		};
+		D1CE6EE0491FDF891B3E5A56 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Formatting.swift;
+			sourceTree = "<group>";
+		};
+		D894FCA6EE41DF5898E8D165 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppModel.swift;
+			sourceTree = "<group>";
+		};
+		D9D9E9C659B1446F1AD65641 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ClaudePulseApp.swift;
+			sourceTree = "<group>";
+		};
+		E6723D6C0B118B9E778288DA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsView.swift;
+			sourceTree = "<group>";
+		};
+		ED339E5821F3785612BB5EC9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Components.swift;
+			sourceTree = "<group>";
+		};
+		ED779BCEA7D641241A5D6E50 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = StatusLineBridge.swift;
+			sourceTree = "<group>";
+		};
+		F91288DB192297DC903FE08C = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Claude Pulse.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FE13E73A5D4C3552C0A85511 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = UsageAnalytics.swift;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AF0489BCA64AC3C0D96CBFB5 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B22A953ED08298C9CFB211EA = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		267AEBE1BACFD8AB573455B5 = {
+			isa = PBXGroup;
+			children = (
+				D894FCA6EE41DF5898E8D165,
+				D9D9E9C659B1446F1AD65641,
+				6F42D907BECE890D476B4775,
+				AEE1EC35A008872C78C14E0C,
+				BF3EBA1FD7301F03B5240D69,
+				437D030E71BE44D29F12893E,
+				9ACB6C033E6C7A6D7F57DF98,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		2AC8BA37DAC32D5437812408 = {
+			isa = PBXGroup;
+			children = (
+				F91288DB192297DC903FE08C,
+				78D3744F69CDF987DA11C08B,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4EAE695AD1F489F78EA3E1C6 = {
+			isa = PBXGroup;
+			children = (
+				9D10A42589C8F5479091BEBD,
+				267AEBE1BACFD8AB573455B5,
+				C1EF8ABC2ECA40E85960094B,
+				D1F831BEDADE6D7706CCBA24,
+				2AC8BA37DAC32D5437812408,
+			);
+			sourceTree = "<group>";
+		};
+		6F42D907BECE890D476B4775 = {
+			isa = PBXGroup;
+			children = (
+				5C16BBA6813BF1772B0C4667,
+				93F6A648FF53EF520A4E1432,
+				775B2F02AF32738DC235B423,
+				6833F2E4163A169DCBBB8C75,
+				ED779BCEA7D641241A5D6E50,
+				912F293FFBE96A6A5F62A719,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		9ACB6C033E6C7A6D7F57DF98 = {
+			isa = PBXGroup;
+			children = (
+				688F7D62230C481D52DC87AD,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9D10A42589C8F5479091BEBD = {
+			isa = PBXGroup;
+			children = (
+				D1CE6EE0491FDF891B3E5A56,
+				C5AC4E2181FA290E28B14EE4,
+				6A5A953A176455FF66775A68,
+				123EBB37ED33A441CF70360B,
+				773AD532846D0697EBC681C1,
+				CE38DD0D2F9E3D43AA5BBEFF,
+				FE13E73A5D4C3552C0A85511,
+				3CE0E554C1A0375274E1A7C6,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AEE1EC35A008872C78C14E0C = {
+			isa = PBXGroup;
+			children = (
+				ED339E5821F3785612BB5EC9,
+				8024469B9ECAD2AE1C3FDE18,
+				7AB908256FCD7AF814885FBE,
+				E6723D6C0B118B9E778288DA,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C1EF8ABC2ECA40E85960094B = {
+			isa = PBXGroup;
+			children = (
+				C2E6EBF3BD90D4FCBACAF167,
+				52672FE39A75D031DD3772B4,
+				737A34FC1C140D15BE298673,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		D1F831BEDADE6D7706CCBA24 = {
+			isa = PBXGroup;
+			children = (
+				3986A145E23B55A308AE38D7,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		27F3DE6A26110BDE6E7B283F = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 029A88F27150ECC75624C043;
+			buildPhases = (
+				A0E2FEF9D8F1FDBEB6F5AAC4,
+				B22A953ED08298C9CFB211EA,
+				E4D270F9805B514C5F8276F7,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClaudePulseWidget;
+			productName = ClaudePulseWidget;
+			productReference = 78D3744F69CDF987DA11C08B;
+			productType = "com.apple.product-type.app-extension";
+		};
+		ACC9652797AB670E77D9DAEA = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 84AA496B28FF4773D87FA72F;
+			buildPhases = (
+				E619FD91F7807FBFE25AE60E,
+				AF0489BCA64AC3C0D96CBFB5,
+				826FEF63C5D90282F7FB735C,
+				3769550BEC446D779F5C3557,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9735646F0E55659DE00ACFF8,
+			);
+			name = ClaudePulse;
+			productName = ClaudePulse;
+			productReference = F91288DB192297DC903FE08C;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					ACC9652797AB670E77D9DAEA = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					27F3DE6A26110BDE6E7B283F = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = C6C6C4AE6490A1638F29B90E;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			productRefGroup = 2AC8BA37DAC32D5437812408;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ACC9652797AB670E77D9DAEA,
+				27F3DE6A26110BDE6E7B283F,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		826FEF63C5D90282F7FB735C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3CAFF7824EF2738FEE7A9774,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4D270F9805B514C5F8276F7 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A0E2FEF9D8F1FDBEB6F5AAC4 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC87398BB1B61CE479C1D350,
+				AFC3926CC546E4AF1FEC8F15,
+				DB97E26A99F262604627D0A6,
+				474C2C65973EA0EC38CC3438,
+				CBBD7DA8A5569FD3ACDBECD9,
+				51FDE3081BF6DC18348AE1A7,
+				7EE7D167FD67608AB21B8966,
+				DF019A80A0A55183C1381C94,
+				F675C71A2DB8E4B1F2DB4FDC,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E619FD91F7807FBFE25AE60E = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7674AE9DE101459DAFDE1031,
+				279F19B65C03952C91C4B982,
+				5D8F3CE9901872A9E3FE4C0E,
+				5027EB74D6545F9C7E02B40D,
+				C7AAC4BD0D93905A6ECEA218,
+				43D894FEC4AFA7C2BFE7D0A0,
+				2AEEE6ABD8641E9FBDD2DF3C,
+				D873DAA3E8FED30BE1ACB5A8,
+				EB807D4881C4B35AE37EE8F6,
+				20CABF94530D5603352E61BA,
+				289970AA8AB4971233D9EBEC,
+				5E98B93DB01EB6D7CCC38A01,
+				BF830820176551BAD67AF8F6,
+				86BD919CC6CF81F3C72B7953,
+				1D41352E26B978D9EF020270,
+				C87C275EB98FE01AEE71DE6C,
+				75984C0373BD5BD63F2CC991,
+				52FE6FA089537A4C0D83EE75,
+				2DF89D1B81C318008AC3A2FE,
+				BF7CC8601EDD5C3A0C0C717A,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9735646F0E55659DE00ACFF8 = {
+			isa = PBXTargetDependency;
+			target = 27F3DE6A26110BDE6E7B283F;
+			targetProxy = 1D37EB77F6F31421224BFC6A;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1EE3AA5EE0425D03AA0A3E3B = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3986A145E23B55A308AE38D7;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "$(inherited)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.4.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_PREVIEWS = NO;
+				PRODUCT_NAME = ClaudePulseWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse.widget;
+				INFOPLIST_FILE = Widget/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widget/ClaudePulseWidget.entitlements;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		5579B7CD6048CED0E9830200 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3986A145E23B55A308AE38D7;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "$(inherited)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.4.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_PREVIEWS = NO;
+				PRODUCT_NAME = ClaudePulseWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse.widget;
+				INFOPLIST_FILE = Widget/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widget/ClaudePulseWidget.entitlements;
+				SKIP_INSTALL = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		732E8795ACA68D841D368F63 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+			};
+			name = Debug;
+		};
+		8B253CF1FC13D1F996A6D64A = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3986A145E23B55A308AE38D7;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "$(inherited)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.4.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_PREVIEWS = NO;
+				PRODUCT_NAME = Pacer;
+				PRODUCT_MODULE_NAME = ClaudePulse;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse;
+				INFOPLIST_FILE = App/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = App/ClaudePulse.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		9342CD39344170B635080F6A = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		B612EBC9D815E25FBC140CD3 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3986A145E23B55A308AE38D7;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "$(inherited)";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 5;
+				MARKETING_VERSION = 1.4.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				GENERATE_INFOPLIST_FILE = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				ENABLE_PREVIEWS = NO;
+				PRODUCT_NAME = Pacer;
+				PRODUCT_MODULE_NAME = ClaudePulse;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse;
+				INFOPLIST_FILE = App/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = App/ClaudePulse.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		029A88F27150ECC75624C043 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1EE3AA5EE0425D03AA0A3E3B,
+				5579B7CD6048CED0E9830200,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		84AA496B28FF4773D87FA72F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B612EBC9D815E25FBC140CD3,
+				8B253CF1FC13D1F996A6D64A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C6C6C4AE6490A1638F29B90E = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				732E8795ACA68D841D368F63,
+				9342CD39344170B635080F6A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}
