@@ -72,6 +72,12 @@ Needs Xcode 16 or later.
 xcodebuild -project ClaudePulse.xcodeproj -scheme ClaudePulse -configuration Release -derivedDataPath DerivedData build
 ```
 
+Run the unit tests (parsing, analytics, recommendations, formatting). They never launch the app or touch your Keychain:
+
+```sh
+xcodebuild test -project ClaudePulse.xcodeproj -scheme ClaudePulse -destination 'platform=macOS'
+```
+
 Signing settings are in `Config/Signing.xcconfig`. To sign with your own team, set `DEVELOPMENT_TEAM` and `APP_GROUP_ID = <TEAMID>.com.yahesh.claudepulse`.
 
 **Layout**
@@ -80,6 +86,7 @@ Signing settings are in `Config/Signing.xcconfig`. To sign with your own team, s
 - `App/Services/`: Keychain credentials, endpoint client, status-line bridge, settings, notifications
 - `App/Views/`: dashboard, menu bar popover, settings
 - `Widget/`: small, medium and large widgets
+- `Tests/PacerTests/`: unit tests
 
 ## License
 
