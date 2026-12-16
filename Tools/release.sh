@@ -15,6 +15,9 @@ REPO_URL="https://github.com/yaheshmaheshwaran/Claude-limit-tracker"
 TEAM="SYFN8ZQGV3"
 OUT=".build/release"
 DD="$OUT/DerivedData"
+# One shared copy of the Swift packages (Sparkle, Sentry: several GB) for every
+# build step and for Tools/sparkle.sh, so nothing is downloaded twice.
+PKGS=".build/sparkle-tools/SourcePackages"
 NOTES_FILE="${1:-}"
 
 step() { printf '\n==> %s\n' "$1"; }
@@ -24,7 +27,8 @@ fail() { printf '\nRELEASE STOPPED: %s\n' "$1" >&2; exit 1; }
 
 # ---------------------------------------------------------------- version
 step "Reading the version"
-settings=$(xcodebuild -project ClaudePulse.xcodeproj -target ClaudePulse -configuration Release -showBuildSettings 2>/dev/null)
+settings=$(xcodebuild -project ClaudePulse.xcodeproj -scheme ClaudePulse -configuration Release -showBuildSettings \
+  -derivedDataPath "$DD" -clonedSourcePackagesDirPath "$PKGS" 2>/dev/null)
 setting() { awk -F' = ' -v k="$1" '$1 ~ "^ +"k"$" {print $2; exit}' <<<"$settings"; }
 VERSION=$(setting MARKETING_VERSION)
 BUILD=$(setting CURRENT_PROJECT_VERSION)
@@ -45,16 +49,19 @@ PUBKEY=$(/usr/libexec/PlistBuddy -c "Print :SUPublicEDKey" App/Info.plist 2>/dev
 [ -n "$PUBKEY" ] || fail "SUPublicEDKey in App/Info.plist is empty. Run: Tools/sparkle.sh generate_keys"
 [ -z "$NOTES_FILE" ] || [ -f "$NOTES_FILE" ] || fail "notes file not found: $NOTES_FILE"
 
+FREE_MB=$(df -m . | awk 'NR==2 {print $4}')
+[ "${FREE_MB:-0}" -ge 2048 ] || fail "only ${FREE_MB} MB free on this disk; free at least 2 GB first"
+
 # ---------------------------------------------------------------- tests
 step "Running the unit tests"
 quiet xcodebuild test -project ClaudePulse.xcodeproj -scheme ClaudePulse -destination 'platform=macOS' \
-  -derivedDataPath "$DD" -quiet || fail "unit tests failed"
+  -derivedDataPath "$DD" -clonedSourcePackagesDirPath "$PKGS" -quiet || fail "unit tests failed"
 
 # ---------------------------------------------------------------- build
 step "Building the signed Release app"
 rm -rf "$DD/Build/Products/Release"
 quiet xcodebuild build -project ClaudePulse.xcodeproj -scheme ClaudePulse -configuration Release \
-  -derivedDataPath "$DD" -quiet || fail "Release build failed"
+  -derivedDataPath "$DD" -clonedSourcePackagesDirPath "$PKGS" -quiet || fail "Release build failed"
 APP="$DD/Build/Products/Release/Pacer.app"
 [ -d "$APP" ] || fail "Pacer.app was not produced"
 

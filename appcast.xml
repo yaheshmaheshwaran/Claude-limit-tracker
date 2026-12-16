@@ -9,5 +9,15 @@
     <description>Updates for Pacer, the unofficial Claude usage monitor for macOS.</description>
     <language>en</language>
     <!-- RELEASES -->
+    <item>
+      <title>Version 1.4.0</title>
+      <pubDate>Wed, 16 Dec 2026 07:01:12 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/tag/v1.4.0</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<ul><li>First public release of Pacer (formerly Claude Pulse)</li><li>Menu bar rings for the 5-hour session and weekly limits, with reset times</li><li>Dashboard with history, speed, pace and projected time to limit</li><li>Small, medium and large desktop widgets</li><li>Notifications for thresholds, pace and upcoming resets</li><li>In-app updates, verified with the developer&#x27;s signing key</li><li>Optional anonymous crash reports (off until you allow them)</li></ul>]]></description>
+      <enclosure url="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/download/v1.4.0/Pacer-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="J4IGNQf9bNP9FcdNqWBkkK155m+Dd6LytHpdxQ4Cy7Yy2UDfcvgbTHnNeIsAjlw+cDNtMpTcqovpuEsChTrBDg==" length="4890287"/>
+    </item>
   </channel>
 </rss>
