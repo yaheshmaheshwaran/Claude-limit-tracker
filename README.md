@@ -166,10 +166,25 @@ Pacer is **free to use**, and its source code is public so you can see how it wo
 | Build the unmodified code to check it | Rebrand, redistribute or sell it |
 
 Full terms are in [LICENSE](LICENSE). Versions up to 1.5.0 were released under the MIT License, and copies of those keep their MIT terms.
-
 ---
 
-<p align="center">
-  <img src="docs/assets/icon.png" width="48" alt=""><br>
-  <sub>Made for people who'd rather not hit a limit mid-task.<br>If Pacer helps you, a ⭐ on this repo helps others find it.</sub>
-</p>
+<div align="center">
+
+<br>
+
+<a href="https://github.com/yaheshmaheshwaran">
+  <img src="https://github.com/yaheshmaheshwaran.png" width="88" alt="Yahesh M">
+</a>
+
+<h1>✦ Built by Yahesh M ✦</h1>
+
+<a href="https://github.com/yaheshmaheshwaran"><img src="https://img.shields.io/badge/Built_by-Yahesh_M-D97757?style=for-the-badge&logo=github&logoColor=white" alt="Built by Yahesh M"></a>
+<a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"><img src="https://img.shields.io/badge/Pacer-for_Mac-C6A77C?style=for-the-badge&logo=apple&logoColor=white" alt="Pacer for Mac"></a>
+
+<p><sub>Designed, developed and maintained by <b>Yahesh M</b> · © 2026 · All rights reserved</sub></p>
+
+<p><sub>If Pacer helps you, a ⭐ on this repo helps others find it.</sub></p>
+
+<img src="docs/assets/icon.png" width="36" alt="Pacer icon">
+
+</div>
