@@ -179,7 +179,7 @@ Full terms are in [LICENSE](LICENSE). Versions up to 1.5.0 were released under t
 <h1>✦ Built by Yahesh M ✦</h1>
 
 <a href="https://github.com/yaheshmaheshwaran"><img src="https://img.shields.io/badge/Built_by-Yahesh_M-D97757?style=for-the-badge&logo=github&logoColor=white" alt="Built by Yahesh M"></a>
-<a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"><img src="https://img.shields.io/badge/Pacer-for_Mac-C6A77C?style=for-the-badge&logo=apple&logoColor=white" alt="Pacer for Mac"></a>
+<a href="https://yaheshmaheshwaran.github.io/pacer-app/"><img src="https://img.shields.io/badge/Pacer-for_Mac-C6A77C?style=for-the-badge&logo=apple&logoColor=white" alt="Pacer for Mac"></a>
 
 <p><sub>Designed, developed and maintained by <b>Yahesh M</b> · © 2026 · All rights reserved</sub></p>
 
