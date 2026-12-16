@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MenuBarView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var updater: AppUpdater
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -54,6 +55,17 @@ struct MenuBarView: View {
                     } label: { Label("Open Dashboard", systemImage: "rectangle.grid.2x2") }
                     .keyboardShortcut("d")
                     .buttonStyle(.borderedProminent)
+                }
+                if let version = updater.availableVersion {
+                    HStack {
+                        Label("Pacer \(version) is available", systemImage: "arrow.down.circle.fill")
+                            .foregroundStyle(.tint)
+                        Spacer()
+                        Button("Install…") { updater.checkForUpdates() }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                    }
+                    .font(.callout)
                 }
                 HStack {
                     Button("Settings…") { openWindow(id: "settings"); NSApp.activate(ignoringOtherApps: true) }

@@ -13,3 +13,8 @@ xcuserdata/
 
 # Test results
 *.xcresult
+
+# Never commit the Sparkle update-signing private key or its exports
+*private*key*
+*.pem
+sparkle_*key*

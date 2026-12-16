@@ -16,6 +16,7 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var updater: AppUpdater
     @State private var confirmClear = false
 
     var body: some View {
@@ -33,6 +34,21 @@ private struct GeneralSettings: View {
                 HStack {
                     Text("\(model.historyCount) observations")
                     Button("Clear…", role: .destructive) { confirmClear = true }
+                }
+            }
+            Section("Updates") {
+                LabeledContent("Version", value: updater.currentVersion)
+                if updater.isAvailable {
+                    Toggle("Check for updates automatically", isOn: Binding(
+                        get: { updater.automaticallyChecks },
+                        set: { updater.setAutomaticallyChecks($0) }))
+                    Button("Check for Updates…") { updater.checkForUpdates() }
+                        .disabled(!updater.canCheckForUpdates)
+                    Text("Checks GitHub once a day. Updates are verified with the developer's signature before they install.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("Updates are not configured in this build.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -147,6 +163,7 @@ private struct AboutSettings: View {
                 Text("• Pacer never stores, logs or transmits your credentials. Claude Code's access token is read from the Keychain on demand, kept in memory only, and sent only to api.anthropic.com.")
                 Text("• Pacer never refreshes or modifies Claude Code's sign-in.")
                 Text("• Cached usage percentages and history are stored on this Mac only.")
+                Text("• Update checks (only if you allow them) download a small feed file from GitHub. No usage data or credentials are sent.")
             }
             Section("Accuracy") {
                 Text("• Session and weekly percentages and reset times are server-reported (marked SERVER).")

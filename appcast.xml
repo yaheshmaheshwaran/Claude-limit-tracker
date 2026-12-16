@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pacer update feed, read by Sparkle inside the app.
+     Tools/release.sh adds one <item> per release; do not edit items by hand,
+     their signatures must match the uploaded DMG byte for byte. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Pacer</title>
+    <link>https://github.com/yaheshmaheshwaran/Claude-limit-tracker</link>
+    <description>Updates for Pacer, the unofficial Claude usage monitor for macOS.</description>
+    <language>en</language>
+    <!-- RELEASES -->
+  </channel>
+</rss>

@@ -37,6 +37,7 @@
 		87681CC6F26C32AE18AE3DE5 /* AccountUsageClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C16BBA6813BF1772B0C4667 /* AccountUsageClient.swift */; };
 		87B18BC1FBBE3C769ABB3CE5 /* ClaudeCodeCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775B2F02AF32738DC235B423 /* ClaudeCodeCredentials.swift */; };
 		8B31AD8C646BC8CC6B2718B6 /* RecommendationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278440C97DD25B96725BDEA7 /* RecommendationTests.swift */; };
+		9FD08913B7DA52D7B570074B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 617EB7D435C2EDD8D3D262FF /* Sparkle */; };
 		AFC3926CC546E4AF1FEC8F15 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5AC4E2181FA290E28B14EE4 /* Models.swift */; };
 		BF7CC8601EDD5C3A0C0C717A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6723D6C0B118B9E778288DA /* SettingsView.swift */; };
 		BF830820176551BAD67AF8F6 /* ClaudeCodeCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775B2F02AF32738DC235B423 /* ClaudeCodeCredentials.swift */; };
@@ -44,6 +45,7 @@
 		C87C275EB98FE01AEE71DE6C /* WallpaperBackdrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 912F293FFBE96A6A5F62A719 /* WallpaperBackdrop.swift */; };
 		CB4C535D75D54CBEFF36B98C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5AC4E2181FA290E28B14EE4 /* Models.swift */; };
 		CBBD7DA8A5569FD3ACDBECD9 /* RingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773AD532846D0697EBC681C1 /* RingsView.swift */; };
+		CC94EE99F4961E5B446AAF1E /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC32B2EE26BA844EE65A81F8 /* AppUpdater.swift */; };
 		D873DAA3E8FED30BE1ACB5A8 /* UsageCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE0E554C1A0375274E1A7C6 /* UsageCharts.swift */; };
 		DB97E26A99F262604627D0A6 /* RecommendationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A5A953A176455FF66775A68 /* RecommendationEngine.swift */; };
 		DF019A80A0A55183C1381C94 /* UsageCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE0E554C1A0375274E1A7C6 /* UsageCharts.swift */; };
@@ -107,6 +109,7 @@
 		D9D9E9C659B1446F1AD65641 /* ClaudePulseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudePulseApp.swift; sourceTree = "<group>"; };
 		DBCFC96893634EDBDA61D6F5 /* PacerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PacerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E6723D6C0B118B9E778288DA /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		EC32B2EE26BA844EE65A81F8 /* AppUpdater.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
 		ED339E5821F3785612BB5EC9 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		ED779BCEA7D641241A5D6E50 /* StatusLineBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLineBridge.swift; sourceTree = "<group>"; };
 		F91288DB192297DC903FE08C /* Claude Pulse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Claude Pulse.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -125,6 +128,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9FD08913B7DA52D7B570074B /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,6 +187,7 @@
 				6833F2E4163A169DCBBB8C75 /* NotificationManager.swift */,
 				ED779BCEA7D641241A5D6E50 /* StatusLineBridge.swift */,
 				912F293FFBE96A6A5F62A719 /* WallpaperBackdrop.swift */,
+				EC32B2EE26BA844EE65A81F8 /* AppUpdater.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -312,6 +317,9 @@
 				9735646F0E55659DE00ACFF8 /* PBXTargetDependency */,
 			);
 			name = ClaudePulse;
+			packageProductDependencies = (
+				617EB7D435C2EDD8D3D262FF /* Sparkle */,
+			);
 			productName = ClaudePulse;
 			productReference = F91288DB192297DC903FE08C /* Claude Pulse.app */;
 			productType = "com.apple.product-type.application";
@@ -343,6 +351,9 @@
 				Base,
 			);
 			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			packageReferences = (
+				CD3B33BC4527B5738E64D8E6 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			productRefGroup = 2AC8BA37DAC32D5437812408 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -439,6 +450,7 @@
 				52FE6FA089537A4C0D83EE75 /* DashboardView.swift in Sources */,
 				2DF89D1B81C318008AC3A2FE /* MenuBarView.swift in Sources */,
 				BF7CC8601EDD5C3A0C0C717A /* SettingsView.swift in Sources */,
+				CC94EE99F4961E5B446AAF1E /* AppUpdater.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -676,6 +688,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CD3B33BC4527B5738E64D8E6 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		617EB7D435C2EDD8D3D262FF /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CD3B33BC4527B5738E64D8E6 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
 }

@@ -41,6 +41,7 @@ struct ClaudePulseApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var settings: AppSettings
     @StateObject private var model: AppModel
+    @StateObject private var updater = AppUpdater()
 
     init() {
         let s = AppSettings()
@@ -55,6 +56,7 @@ struct ClaudePulseApp: App {
             MenuBarView()
                 .environmentObject(model)
                 .environmentObject(settings)
+                .environmentObject(updater)
         } label: {
             MenuBarLabel(model: model, settings: settings)
         }
@@ -74,6 +76,7 @@ struct ClaudePulseApp: App {
             SettingsView()
                 .environmentObject(model)
                 .environmentObject(settings)
+                .environmentObject(updater)
                 .frame(width: 560, height: 560)
         }
         .windowResizability(.contentSize)
