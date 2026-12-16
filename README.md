@@ -1,90 +1,133 @@
-# Pacer
+<a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-dark.png">
+    <img src="docs/assets/readme-light.png" alt="Pacer: know how much Claude you have left. A Mac menu bar app showing your Claude session and weekly limits.">
+  </picture>
+</a>
 
-[![Tests](https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download_for_Mac-free-D97757?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a>
+</p>
 
-**See your Claude Pro/Max usage limits at a glance: menu bar, dashboard and desktop widgets for macOS.**
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/yaheshmaheshwaran/Claude-limit-tracker?label=version&color=D97757" alt="Latest version"></a>
+  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/"><img src="https://img.shields.io/github/downloads/yaheshmaheshwaran/Claude-limit-tracker/total?color=C6A77C" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-6E6259" alt="macOS 14 or later">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E6259" alt="MIT license"></a>
+  <a href="../../actions/workflows/tests.yml"><img src="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+</p>
 
-**[Website](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/)** · **[Download](../../releases/latest)** · **[Project status](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/)**
+<p align="center">
+  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"><b>Website</b></a> ·
+  <a href="#-get-started"><b>Install</b></a> ·
+  <a href="#%EF%B8%8F-how-it-works"><b>How it works</b></a> ·
+  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/"><b>Project status</b></a> ·
+  <a href="PRIVACY.md"><b>Privacy</b></a>
+</p>
 
-Pacer shows your 5-hour session and weekly limits, when they reset, how fast you're using them, and whether you're on pace to run out before the reset.
+---
 
+**Pacer** shows your Claude **Pro** and **Max** usage limits right in your Mac's menu bar: the 5-hour session, the weekly limit, when each one resets, how fast you're using them, and whether you're on pace to run out before the reset.
+
+> [!NOTE]
 > Pacer is an independent, unofficial app. It is not affiliated with, endorsed by, or supported by Anthropic. "Claude" is a trademark of Anthropic.
 
-## Features
+## ✨ Features
 
-- **Menu bar rings** for the 5-hour session and weekly limits
-- **Dashboard** with history charts, speed, pace and projected time to limit
-- **Desktop widgets** (small, medium, large) with a refresh button
-- **Notifications** when usage crosses your thresholds, when you are on pace to run out, and shortly before a limit resets
-- **Recommendations** based on your actual pace
-- **In-app updates** with Sparkle. Every update is verified against the developer's signing key before it installs
-- **Private by design:** everything runs on your Mac. No account, no server, no tracking. Anonymous crash reports are opt-in
+| 🟠 **Menu bar rings** | 📊 **Dashboard** | 🧩 **Desktop widgets** |
+| :-- | :-- | :-- |
+| Session and weekly limits, always visible, with the time to each reset | History charts, speed, pace and projected time to limit | Small, medium and large, with a refresh button |
+| 🔔 **Notifications** | 💡 **Recommendations** | 🔒 **Private by design** |
+| When you cross your thresholds, when you're on pace to run out, and just before a reset | Advice based on how you actually work | Everything runs on your Mac. No account, no server, no tracking |
 
-## Requirements
+New versions install from inside the app, and every update is checked against the developer's signing key before it installs.
 
-- macOS 14 Sonoma or later
-- A Claude **Pro or Max** plan
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and signed in once (`claude` in Terminal). Pacer reuses its sign-in.
+## 🚀 Get started
 
-## Install
+**You need:** macOS 14 Sonoma or later, a Claude **Pro or Max** plan, and [Claude Code](https://docs.anthropic.com/en/docs/claude-code) signed in once (run `claude` in Terminal). Pacer reuses that sign-in.
 
-1. Download `Pacer-x.y.z.dmg` from the [latest release](../../releases/latest).
-2. Open the DMG and drag **Pacer** into **Applications**.
-3. Open Pacer. macOS will say it can't verify the developer. This is expected (see [why](#why-does-macos-warn-me)). Click **Done**.
-4. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to "Pacer was blocked". Confirm with your password.
-5. When macOS asks whether Pacer may use the "Claude Code-credentials" Keychain item, click **Always Allow**.
-6. Optional: right-click the desktop › **Edit Widgets** › search for **Pacer**.
+1. **Download** `Pacer-x.y.z.dmg` from the [latest release](../../releases/latest), open it, and drag **Pacer** into **Applications**.
+2. **Open Pacer.** macOS says it can't verify the developer. That's expected ([why?](#why-does-macos-warn-me)). Click **Done**.
+3. **Allow it once:** open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to "Pacer was blocked". Confirm with your password.
+4. **Allow the sign-in:** when macOS asks about the "Claude Code-credentials" Keychain item, click **Always Allow**.
 
-You only do steps 3–5 once. Updates install from inside the app.
+That's it. Pacer appears in your menu bar. To add a widget, right-click the desktop › **Edit Widgets** › search for **Pacer**.
 
-### Or with Homebrew
+> [!TIP]
+> You only do steps 2–4 once. After that, Pacer updates itself from inside the app.
+
+<details>
+<summary><b>🍺 Install with Homebrew instead</b></summary>
+<br>
 
 ```sh
 brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/Claude-limit-tracker
-```
-```sh
 brew install --cask yaheshmaheshwaran/pacer/pacer
 ```
 
-Then do steps 3–5 above once. Pacer updates itself after that.
+Then do steps 2–4 above once.
+</details>
 
-### Why does macOS warn me?
+<details>
+<summary><b id="why-does-macos-warn-me">🤔 Why does macOS warn me?</b></summary>
+<br>
 
-Pacer is free, and is signed with a free Apple developer certificate. Apple's notarization requires a paid developer membership, so macOS asks you to confirm the first launch. The app's source code is all here. You can read it or [build it yourself](#build-from-source).
+Pacer is free and signed with a free Apple developer certificate. Apple's notarization needs a paid developer membership, so macOS asks you to confirm the first launch. All of Pacer's source code is here: you can read it or [build it yourself](#%EF%B8%8F-build-from-source).
+</details>
 
-## How it works
+## ⚙️ How it works
 
-1. **Sign-in:** Claude Code stores its sign-in token in your macOS Keychain (or in `~/.claude/.credentials.json`). Pacer reads it **read-only**, keeps it **in memory only**, and never stores, logs or refreshes it.
-2. **Usage:** every 5 minutes (configurable from 2 to 30), Pacer asks `api.anthropic.com` for your account usage. This is the same data Claude Code's `/usage` command shows: the 5-hour and weekly utilisation and their reset times. Pacer backs off automatically on errors and honours rate limits.
-3. **Optional status-line feed:** in **Settings › Data** you can let Claude Code's documented status line pass its `rate_limits` to Pacer as a second source. Pacer backs up `~/.claude/settings.json` first and keeps your existing status line working. **Remove** restores it.
-4. **On your Mac:** history, speed, pace, projections and recommendations are calculated locally. The widgets read the same data from a folder they share with the app.
+```mermaid
+flowchart LR
+    K["🔑 Claude Code sign-in<br/>your Keychain, read-only"] --> P(("Pacer"))
+    P <--> A["☁️ api.anthropic.com<br/>your usage"]
+    P --> M["Menu bar"]
+    P --> D["Dashboard"]
+    P --> W["Widgets"]
+    P --> N["Notifications"]
+    style P fill:#D97757,stroke:#A9502E,color:#fff
+```
 
-| Metric | Source |
-|---|---|
+1. **Sign-in.** Claude Code keeps its sign-in token in your macOS Keychain (or in `~/.claude/.credentials.json`). Pacer reads it **read-only**, keeps it **in memory only**, and never stores, logs or refreshes it.
+2. **Usage.** Every 5 minutes (you can choose 2 to 30), Pacer asks `api.anthropic.com` for your usage. This is the same data Claude Code's `/usage` command shows. Pacer backs off on errors and respects rate limits.
+3. **On your Mac.** History, speed, pace, projections and recommendations are all calculated locally. The widgets read the same data.
+
+| What you see | Where it comes from |
+| :-- | :-- |
 | 5-hour and weekly %, reset times | **Anthropic's servers** |
-| Speed, pace, projections | Calculated by Pacer from its own observations |
-| Today's activity | **Estimate**: Claude has no daily limit. This is the sum of weekly-% increases Pacer saw today |
+| Speed, pace, projections | Calculated by Pacer from its own history |
+| Today's activity | **An estimate.** Claude has no daily limit, so this adds up the weekly-% increases Pacer saw today |
 
-> The usage endpoint is undocumented and may change. If it does, Pacer tells you so instead of showing wrong numbers. Check for an update.
+<details>
+<summary><b>Optional: a second data source from Claude Code's status line</b></summary>
+<br>
 
-## Privacy
+In **Settings › Data** you can let Claude Code's documented status line pass its `rate_limits` to Pacer. Pacer backs up `~/.claude/settings.json` first and keeps your existing status line working. **Remove** restores it.
+</details>
 
-Pacer has no servers. Your sign-in token is sent only to `api.anthropic.com`. Crash reports are off unless you allow them. See [PRIVACY.md](PRIVACY.md).
+> [!IMPORTANT]
+> The usage endpoint isn't officially documented and may change. If it does, Pacer tells you so instead of showing wrong numbers, and an update fixes it.
 
-## Project status
+## 🔒 Privacy
 
-Live download counts per version, the latest release and the test status: **[status page](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/)**.
+Pacer has no servers. Your sign-in token goes **only** to `api.anthropic.com`. Update checks and anonymous crash reports happen only if you allow them. Full details are in [PRIVACY.md](PRIVACY.md).
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
-| Problem | Fix |
-|---|---|
+| If you see… | Do this |
+| :-- | :-- |
 | "Claude Code sign-in not found" | Install Claude Code and run `claude` once to sign in |
 | "Sign-in has expired" / 401 | Run `claude` once. Claude Code refreshes its own sign-in |
 | "Keychain access was denied" | Click **Refresh** and choose **Always Allow** |
 | Widgets are empty | Open Pacer once, then remove and re-add the widget |
 
-## Build from source
+Still stuck? [Report a problem](../../issues) and we'll take a look.
+
+## 🛠️ Build from source
+
+<details>
+<summary><b>For developers: build, test and project layout</b></summary>
+<br>
 
 Needs Xcode 16 or later.
 
@@ -100,16 +143,25 @@ xcodebuild test -project ClaudePulse.xcodeproj -scheme ClaudePulse -destination 
 
 Signing settings are in `Config/Signing.xcconfig`. To sign with your own team, set `DEVELOPMENT_TEAM` and `APP_GROUP_ID = <TEAMID>.com.yahesh.claudepulse`.
 
-**Layout**
+| Folder | What's inside |
+| :-- | :-- |
+| `Shared/` | Models, history store, analytics, recommendation engine, rings and charts (app and widget) |
+| `App/Services/` | Keychain credentials, endpoint client, status-line bridge, settings, notifications |
+| `App/Views/` | Dashboard, menu bar popover, settings |
+| `Widget/` | Small, medium and large widgets |
+| `Tests/PacerTests/` | Unit tests |
+| `docs/` | The website and status page (GitHub Pages) |
+| `Casks/` | The Homebrew cask, updated by `Tools/release.sh` |
 
-- `Shared/`: models, history store, analytics, recommendation engine, rings and charts (app and widget)
-- `App/Services/`: Keychain credentials, endpoint client, status-line bridge, settings, notifications
-- `App/Views/`: dashboard, menu bar popover, settings
-- `Widget/`: small, medium and large widgets
-- `Tests/PacerTests/`: unit tests
-- `docs/`: the website and status page (GitHub Pages)
-- `Casks/`: the Homebrew cask, updated by `Tools/release.sh`
+</details>
 
-## License
+## 📄 License
 
-[MIT](LICENSE)
+Pacer is free and open source under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <img src="docs/assets/icon.png" width="48" alt=""><br>
+  <sub>Made for people who'd rather not hit a limit mid-task.<br>If Pacer helps you, a ⭐ on this repo helps others find it.</sub>
+</p>
