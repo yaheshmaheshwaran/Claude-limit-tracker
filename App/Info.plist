@@ -47,5 +47,7 @@
 	<string>https://raw.githubusercontent.com/yaheshmaheshwaran/Claude-limit-tracker/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>8Qnsiihzrc2YpQDHbxR2Hlh6G32D1lj3PmIAC4gnwTw=</string>
+	<key>SentryDSN</key>
+	<string></string>
 </dict>
 </plist>

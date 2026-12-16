@@ -157,8 +157,19 @@ private struct NotificationSettings: View {
 }
 
 private struct AboutSettings: View {
+    @EnvironmentObject private var settings: AppSettings
+
     var body: some View {
         Form {
+            if CrashReporting.isConfigured {
+                Section("Crash reports") {
+                    Toggle("Send anonymous crash reports", isOn: Binding(
+                        get: { settings.crashReportingConsent == true },
+                        set: { settings.crashReportingConsent = $0 }))
+                    Text("Sent to Sentry: the crash stack trace, app version, macOS version and Mac model, plus a random install ID for counting active users per version. Your computer name, home folder, sign-in and usage numbers are removed or never included.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
             Section("Privacy & security") {
                 Text("• Pacer never stores, logs or transmits your credentials. Claude Code's access token is read from the Keychain on demand, kept in memory only, and sent only to api.anthropic.com.")
                 Text("• Pacer never refreshes or modifies Claude Code's sign-in.")

@@ -92,6 +92,20 @@ grep -rqaF "$HOME" "$APP" && fail "the app contains your home folder path ($HOME
 grep -rqaF "/Users/$(id -un)/" "$APP" && fail "the app contains your user folder path"
 echo "Signature, team, entitlements, Sparkle, version and privacy checks passed."
 
+# ---------------------------------------------------------------- crash symbols
+# Release binaries are stripped (no personal paths), so Sentry needs the dSYMs to
+# turn crash addresses into function names. Optional: skipped if sentry-cli isn't set up.
+if [ -n "$(/usr/libexec/PlistBuddy -c 'Print :SentryDSN' App/Info.plist 2>/dev/null || true)" ]; then
+  if command -v sentry-cli >/dev/null 2>&1 && sentry-cli info >/dev/null 2>&1; then
+    step "Uploading debug symbols to Sentry"
+    sentry-cli debug-files upload "$DD/Build/Products/Release" || fail "debug symbol upload failed"
+  else
+    echo
+    echo "Note: sentry-cli isn't set up, so crash reports for $VERSION will show addresses"
+    echo "instead of function names. See RELEASING.md › Crash symbols (optional)."
+  fi
+fi
+
 # ---------------------------------------------------------------- DMG
 step "Making $DMG_NAME"
 STAGE="$OUT/dmg-stage"

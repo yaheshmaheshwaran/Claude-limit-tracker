@@ -27,6 +27,14 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      # Sparkle and Sentry are large downloads; reuse them until Package.resolved changes.
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: DerivedData/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('ClaudePulse.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
+
       # The runner has no signing certificate, so build without signing.
       # The tests are logic-only and never launch the app.
       - name: Run unit tests

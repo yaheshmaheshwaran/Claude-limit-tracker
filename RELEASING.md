@@ -39,3 +39,22 @@ Store that file in a password manager, then delete it. **Never commit it.** `.gi
    - makes `Pacer-x.y.z.dmg` and its SHA-256 file
    - signs the DMG for Sparkle and adds the release to `appcast.xml`
 4. Run the git and GitHub commands the script prints, in that order. The DMG must be on GitHub before `appcast.xml` is pushed.
+
+## Crash symbols (optional, once)
+
+Release builds are stripped so they contain no personal paths. For Sentry to show function names instead of memory addresses, `Tools/release.sh` uploads the matching debug symbols (dSYMs) when `sentry-cli` is set up:
+
+```sh
+brew install getsentry/tools/sentry-cli
+sentry-cli login
+```
+
+Then create `~/.sentryclirc` with your organisation and project slugs:
+
+```ini
+[defaults]
+org = your-org-slug
+project = pacer
+```
+
+The auth token from `sentry-cli login` stays in `~/.sentryclirc` on your Mac. It is never part of the repo.

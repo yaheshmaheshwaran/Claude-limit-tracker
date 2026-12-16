@@ -45,6 +45,8 @@ struct ClaudePulseApp: App {
 
     init() {
         let s = AppSettings()
+        // As early as possible, so a crash during start-up is still reported (if allowed).
+        CrashReporting.apply(consent: s.crashReportingConsent)
         _settings = StateObject(wrappedValue: s)
         let m = AppModel(settings: s)
         _model = StateObject(wrappedValue: m)

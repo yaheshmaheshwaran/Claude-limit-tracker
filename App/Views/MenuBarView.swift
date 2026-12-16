@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var updater: AppUpdater
+    @EnvironmentObject private var settings: AppSettings
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -56,6 +57,9 @@ struct MenuBarView: View {
                     .keyboardShortcut("d")
                     .buttonStyle(.borderedProminent)
                 }
+                if CrashReporting.isConfigured && settings.crashReportingConsent == nil {
+                    CrashReportingPrompt(consent: $settings.crashReportingConsent)
+                }
                 if let version = updater.availableVersion {
                     HStack {
                         Label("Pacer \(version) is available", systemImage: "arrow.down.circle.fill")
@@ -92,5 +96,29 @@ struct MenuBarView: View {
             }
             Text(sub).font(.caption2).foregroundStyle(.secondary).padding(.leading, 13)
         }
+    }
+}
+
+
+/// One-time, dismissible opt-in for anonymous crash reports.
+private struct CrashReportingPrompt: View {
+    @Binding var consent: Bool?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Help make Pacer more reliable?", systemImage: "stethoscope")
+                .font(.callout.weight(.semibold))
+            Text("Send anonymous crash reports and app-version usage counts. Never your sign-in, usage numbers or name. You can change this in Settings › Privacy.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Spacer()
+                Button("No thanks") { consent = false }
+                Button("Allow") { consent = true }.buttonStyle(.borderedProminent)
+            }
+            .controlSize(.small)
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.accentColor.opacity(0.08)))
     }
 }

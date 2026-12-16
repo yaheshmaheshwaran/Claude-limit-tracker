@@ -30,6 +30,15 @@ final class AppSettings: ObservableObject {
     @Published var sessionResetLeadMinutes: Int { didSet { d.set(sessionResetLeadMinutes, forKey: "sessionResetLeadMinutes") } }
     @Published var notifyWeeklyReset: Bool { didSet { d.set(notifyWeeklyReset, forKey: "notifyWeeklyReset") } }
 
+    /// Anonymous crash reports: nil until the user answers the one-time opt-in.
+    @Published var crashReportingConsent: Bool? {
+        didSet {
+            if let c = crashReportingConsent { d.set(c, forKey: "crashReportingConsent") }
+            else { d.removeObject(forKey: "crashReportingConsent") }
+            CrashReporting.apply(consent: crashReportingConsent)
+        }
+    }
+
     static let thresholdOptions = [70, 85, 95]
 
     init() {
@@ -55,6 +64,7 @@ final class AppSettings: ObservableObject {
         notifySessionReset = d.bool(forKey: "notifySessionReset")
         sessionResetLeadMinutes = max(1, d.integer(forKey: "sessionResetLeadMinutes"))
         notifyWeeklyReset = d.bool(forKey: "notifyWeeklyReset")
+        crashReportingConsent = d.object(forKey: "crashReportingConsent") as? Bool
     }
 
     func binding(for threshold: Int, weekly: Bool) -> Binding<Bool> {

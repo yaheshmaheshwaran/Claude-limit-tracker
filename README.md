@@ -15,7 +15,8 @@ Pacer shows your 5-hour session and weekly limits, when they reset, how fast you
 - **Desktop widgets** (small, medium, large) with a refresh button
 - **Notifications** when usage crosses your thresholds, when you are on pace to run out, and shortly before a limit resets
 - **Recommendations** based on your actual pace
-- **Private by design:** everything runs on your Mac. No account, no server, no tracking.
+- **In-app updates** with Sparkle. Every update is verified against the developer's signing key before it installs
+- **Private by design:** everything runs on your Mac. No account, no server, no tracking. Anonymous crash reports are opt-in
 
 ## Requirements
 
@@ -55,7 +56,11 @@ Pacer is free, and is signed with a free Apple developer certificate. Apple's no
 
 ## Privacy
 
-Pacer has no servers. Your sign-in token is sent only to `api.anthropic.com`. See [PRIVACY.md](PRIVACY.md).
+Pacer has no servers. Your sign-in token is sent only to `api.anthropic.com`. Crash reports are off unless you allow them. See [PRIVACY.md](PRIVACY.md).
+
+## Project status
+
+Live download counts per version, the latest release and the test status: **[status page](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/)**.
 
 ## Troubleshooting
 

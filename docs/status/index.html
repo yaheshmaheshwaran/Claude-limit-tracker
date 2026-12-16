@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacer · Project status</title>
+<meta name="description" content="Live download counts, latest version and test status for Pacer, an unofficial Claude usage monitor for macOS.">
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f6;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --hairline: #e7e7e7;
+    --baseline: #c2c2c2;
+    --series-1: #257de0;
+    --series-1-hover: #4b95e8;
+    --critical: #dc3c3d;
+    --radius: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #101010;
+      --surface-1: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --hairline: #303030;
+      --baseline: #474747;
+      --series-1: #338ced;
+      --series-1-hover: #5aa3f2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary); line-height: 1.45; }
+  a { color: var(--series-1); }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+  h1 small { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-left: 8px; }
+  nav { display: flex; gap: 16px; font-size: 14px; }
+
+  .tiles { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 720px) { .tiles { grid-template-columns: 1fr 1fr; } .tile.hero { grid-column: 1 / -1; } }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 16px 18px; }
+  .tile .label { font-size: 13px; color: var(--text-secondary); }
+  .tile .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .tile.hero .value { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; }
+  .tile .sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .tile img { display: block; margin-top: 10px; height: 20px; }
+
+  .card h2 { font-size: 16px; margin: 0; }
+  .card .subtitle { font-size: 13px; color: var(--text-secondary); margin: 2px 0 16px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  button.link { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: var(--series-1); cursor: pointer; }
+
+  /* Horizontal bars: one series, value at the tip, no legend. */
+  .bars { position: relative; display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; row-gap: 2px; }
+  .bar-row { display: contents; }
+  .bar-label { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; align-self: center; padding: 4px 0; }
+  .bar-track { position: relative; display: flex; align-items: center; min-height: 30px; border-left: 1px solid var(--baseline); outline: none; cursor: default; }
+  .bar { height: 20px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; transition: background .12s; }
+  .bar-value { font-size: 13px; color: var(--text-primary); margin-left: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track:hover .bar, .bar-track:focus-visible .bar { background: var(--series-1-hover); }
+  .bar-track:focus-visible { box-shadow: inset 0 0 0 2px var(--series-1); border-radius: 4px; }
+
+  .tooltip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+             border: 1px solid var(--hairline); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+             box-shadow: 0 4px 16px rgba(0,0,0,.12); opacity: 0; transition: opacity .08s; }
+  .tooltip.show { opacity: 1; }
+  .tooltip strong { display: block; font-size: 14px; }
+  .tooltip .key { display: inline-block; width: 12px; height: 2px; background: var(--series-1); vertical-align: middle; margin-right: 6px; }
+  .tooltip span { color: var(--text-secondary); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .state { font-size: 14px; color: var(--text-secondary); padding: 8px 0; }
+  .state.error { color: var(--critical); }
+  .state.error::before { content: "⚠︎ "; }
+  footer { margin-top: 20px; font-size: 12px; color: var(--text-secondary); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pacer <small>Project status</small></h1>
+    <nav>
+      <a id="download-link" href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/latest">Download</a>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker">GitHub</a>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/PRIVACY.md">Privacy</a>
+    </nav>
+  </header>
+
+  <section class="tiles" aria-label="Key figures">
+    <div class="tile hero">
+      <div class="label">Total downloads</div>
+      <div class="value" id="total">–</div>
+      <div class="sub" id="total-sub">all versions</div>
+    </div>
+    <div class="tile">
+      <div class="label">Latest version</div>
+      <div class="value" id="latest">–</div>
+      <div class="sub" id="latest-sub">&nbsp;</div>
+    </div>
+    <div class="tile">
+      <div class="label">Releases</div>
+      <div class="value" id="releases">–</div>
+      <div class="sub" id="stars-sub">&nbsp;</div>
+    </div>
+    <div class="tile">
+      <div class="label">Automated tests</div>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml">
+        <img src="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg" alt="Test status for the main branch">
+      </a>
+      <div class="sub">on every push</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="chart-title">
+    <div class="card-head">
+      <div>
+        <h2 id="chart-title">Downloads per version</h2>
+        <p class="subtitle">DMG downloads from GitHub Releases, newest version first</p>
+      </div>
+      <button class="link" id="toggle-table" aria-expanded="false" hidden>Show as table</button>
+    </div>
+    <div id="state" class="state" role="status">Loading live numbers from GitHub…</div>
+    <div id="bars" class="bars" role="list" aria-label="Downloads per version"></div>
+    <div id="table-wrap" hidden></div>
+  </section>
+
+  <footer>
+    Numbers come live from GitHub's public API each time this page opens. GitHub counts every download of a DMG,
+    including repeat downloads and in-app updates, so this is downloads, not unique users.
+    Pacer is unofficial and not affiliated with Anthropic.
+  </footer>
+</main>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+(() => {
+  const REPO = "yaheshmaheshwaran/Claude-limit-tracker";
+  const API = `https://api.github.com/repos/${REPO}`;
+  const nf = new Intl.NumberFormat("en-US");
+  const df = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" });
+  const $ = (id) => document.getElementById(id);
+  const set = (id, text) => { $(id).textContent = text; };
+
+  function compact(n) {
+    return n < 10000 ? nf.format(n)
+      : new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+  }
+
+  function showState(text, isError) {
+    const el = $("state");
+    el.textContent = text;
+    el.className = "state" + (isError ? " error" : "");
+    el.hidden = false;
+  }
+
+  async function getJSON(url) {
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (res.status === 403 || res.status === 429) throw new Error("rate");
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json();
+  }
+
+  function dmgDownloads(release) {
+    return (release.assets || [])
+      .filter((a) => /\.dmg$/i.test(a.name))
+      .reduce((sum, a) => sum + (a.download_count || 0), 0);
+  }
+
+  // ---- Tooltip: enhances, never gates (the table view has every value).
+  const tip = $("tooltip");
+  function showTip(target, r, x, y) {
+    tip.replaceChildren();
+    const strong = document.createElement("strong");
+    const key = document.createElement("i");
+    key.className = "key";
+    strong.append(key, document.createTextNode(`${nf.format(r.downloads)} downloads`));
+    const detail = document.createElement("span");
+    detail.textContent = `${r.tag}${r.prerelease ? " (pre-release)" : ""} · released ${r.date}`;
+    tip.append(strong, detail);
+    const box = target.getBoundingClientRect();
+    const px = x ?? box.left + 24, py = y ?? box.top;
+    tip.style.left = Math.min(px + 14, window.innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = Math.max(8, py - tip.offsetHeight - 10) + "px";
+    tip.classList.add("show");
+  }
+  const hideTip = () => tip.classList.remove("show");
+
+  function renderBars(rows) {
+    const max = Math.max(1, ...rows.map((r) => r.downloads));
+    const bars = $("bars");
+    bars.replaceChildren();
+    for (const r of rows) {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.setAttribute("role", "listitem");
+
+      const label = document.createElement("div");
+      label.className = "bar-label";
+      label.textContent = r.tag;
+
+      const track = document.createElement("div");
+      track.className = "bar-track";
+      track.tabIndex = 0;
+      track.setAttribute("aria-label", `${r.tag}: ${nf.format(r.downloads)} downloads, released ${r.date}`);
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.width = `calc((100% - 72px) * ${r.downloads / max})`;
+      const value = document.createElement("span");
+      value.className = "bar-value";
+      value.textContent = nf.format(r.downloads);
+      track.append(bar, value);
+
+      track.addEventListener("pointermove", (e) => showTip(track, r, e.clientX, e.clientY));
+      track.addEventListener("pointerleave", hideTip);
+      track.addEventListener("focus", () => showTip(track, r));
+      track.addEventListener("blur", hideTip);
+
+      row.append(label, track);
+      bars.append(row);
+    }
+  }
+
+  function renderTable(rows) {
+    const table = document.createElement("table");
+    const caption = document.createElement("caption");
+    caption.className = "sr-only";
+    caption.textContent = "Downloads per version";
+    const head = table.createTHead().insertRow();
+    for (const [text, cls] of [["Version", ""], ["Released", ""], ["Downloads", "num"]]) {
+      const th = document.createElement("th");
+      th.textContent = text;
+      if (cls) th.className = cls;
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const r of rows) {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = r.tag + (r.prerelease ? " (pre-release)" : "");
+      tr.insertCell().textContent = r.date;
+      const n = tr.insertCell();
+      n.className = "num";
+      n.textContent = nf.format(r.downloads);
+    }
+    table.prepend(caption);
+    $("table-wrap").replaceChildren(table);
+
+    const btn = $("toggle-table");
+    btn.hidden = false;
+    btn.onclick = () => {
+      const showTable = $("table-wrap").hidden;
+      $("table-wrap").hidden = !showTable;
+      $("bars").hidden = showTable;
+      btn.textContent = showTable ? "Show as chart" : "Show as table";
+      btn.setAttribute("aria-expanded", String(showTable));
+    };
+  }
+
+  async function load() {
+    try {
+      const [repo, releases] = await Promise.all([getJSON(API), getJSON(`${API}/releases?per_page=100`)]);
+      const stars = repo.stargazers_count || 0;
+      set("stars-sub", `${nf.format(stars)} star${stars === 1 ? "" : "s"} on GitHub`);
+
+      const rows = releases
+        .filter((r) => !r.draft)
+        .map((r) => ({
+          tag: r.tag_name,
+          prerelease: r.prerelease,
+          downloads: dmgDownloads(r),
+          date: df.format(new Date(r.published_at || r.created_at)),
+          published: new Date(r.published_at || r.created_at),
+        }))
+        .sort((a, b) => b.published - a.published);
+
+      set("releases", nf.format(rows.length));
+      if (rows.length === 0) {
+        set("total", "0");
+        set("latest", "—");
+        set("latest-sub", "first release coming soon");
+        showState("No releases yet. Download counts appear here after the first release.", false);
+        return;
+      }
+
+      const total = rows.reduce((s, r) => s + r.downloads, 0);
+      set("total", compact(total));
+      $("total").title = `${nf.format(total)} downloads`;
+      const latest = rows.find((r) => !r.prerelease) || rows[0];
+      set("latest", latest.tag);
+      set("latest-sub", `released ${latest.date}`);
+
+      $("state").hidden = true;
+      renderBars(rows);
+      renderTable(rows);
+    } catch (err) {
+      const msg = err.message === "rate"
+        ? "GitHub's hourly limit for this network was reached. Try again in a little while."
+        : "Couldn't load live numbers from GitHub right now.";
+      showState(msg, true);
+    }
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
