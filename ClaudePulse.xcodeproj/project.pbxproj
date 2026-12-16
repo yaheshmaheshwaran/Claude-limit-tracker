@@ -490,7 +490,7 @@
 				CODE_SIGN_ENTITLEMENTS = Widget/ClaudePulseWidget.entitlements;
 				CODE_SIGN_IDENTITY = "$(inherited)";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -501,7 +501,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse.widget;
 				PRODUCT_NAME = ClaudePulseWidget;
 				SKIP_INSTALL = YES;
@@ -517,7 +517,7 @@
 				CODE_SIGN_ENTITLEMENTS = Widget/ClaudePulseWidget.entitlements;
 				CODE_SIGN_IDENTITY = "$(inherited)";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -528,7 +528,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse.widget;
 				PRODUCT_NAME = ClaudePulseWidget;
 				SKIP_INSTALL = YES;
@@ -568,7 +568,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/ClaudePulse.entitlements;
 				CODE_SIGN_IDENTITY = "$(inherited)";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -578,7 +578,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse;
 				PRODUCT_MODULE_NAME = ClaudePulse;
 				PRODUCT_NAME = Pacer;
@@ -615,7 +615,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/ClaudePulse.entitlements;
 				CODE_SIGN_IDENTITY = "$(inherited)";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -625,7 +625,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yahesh.claudepulse;
 				PRODUCT_MODULE_NAME = ClaudePulse;
 				PRODUCT_NAME = Pacer;

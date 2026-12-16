@@ -1,6 +1,6 @@
 cask "pacer" do
-  version "1.4.0"
-  sha256 "8b8cb1876ce088419aa3e02ca498da20932eaafd349b65f8a8122651bcd843e1"
+  version "1.5.0"
+  sha256 "02498c5c693cef32f4110f153e8c7f6adcf14d75804695be9172ac528a789147"
 
   url "https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/download/v#{version}/Pacer-#{version}.dmg"
   name "Pacer"
