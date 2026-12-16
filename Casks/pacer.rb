@@ -1,11 +1,11 @@
 cask "pacer" do
-  version "1.5.0"
-  sha256 "02498c5c693cef32f4110f153e8c7f6adcf14d75804695be9172ac528a789147"
+  version "1.5.1"
+  sha256 "7b633a614c25918b0082ed43eb3a9e25ece5a83d253e5d5a6435447b97b0d029"
 
-  url "https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/download/v#{version}/Pacer-#{version}.dmg"
+  url "https://github.com/yaheshmaheshwaran/pacer-app/releases/download/v#{version}/Pacer-#{version}.dmg"
   name "Pacer"
   desc "Menu bar monitor for Claude Pro and Max usage limits"
-  homepage "https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"
+  homepage "https://yaheshmaheshwaran.github.io/pacer-app/"
 
   livecheck do
     url :url

@@ -14,7 +14,7 @@ anyone ownership of it or permission to reuse it.
 
    b. Use the app. You may download official Pacer releases from this
       repository's Releases page, the official Pacer website
-      (https://yaheshmaheshwaran.github.io/Claude-limit-tracker/) or the
+      (https://yaheshmaheshwaran.github.io/pacer-app/) or the
       official Pacer Homebrew tap, and use them free of charge, for personal
       or work purposes, on any number of computers you own or control.
 
@@ -93,7 +93,7 @@ anyone ownership of it or permission to reuse it.
 9. Permission requests
 
    To ask for any permission this license does not give, open an issue at
-   https://github.com/yaheshmaheshwaran/Claude-limit-tracker/issues.
+   https://github.com/yaheshmaheshwaran/pacer-app/issues.
 
 Pacer is an independent, unofficial app. It is not affiliated with,
 endorsed by or supported by Anthropic. "Claude" is a trademark of Anthropic.

@@ -5,19 +5,29 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>Pacer</title>
-    <link>https://github.com/yaheshmaheshwaran/Claude-limit-tracker</link>
+    <link>https://github.com/yaheshmaheshwaran/pacer-app</link>
     <description>Updates for Pacer, the unofficial Claude usage monitor for macOS.</description>
     <language>en</language>
     <!-- RELEASES -->
+    <item>
+      <title>Version 1.5.1</title>
+      <pubDate>Wed, 16 Dec 2026 13:06:09 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/pacer-app/releases/tag/v1.5.1</sparkle:fullReleaseNotesLink>
+      <description><![CDATA[<ul><li>Pacer has a new home: github.com/yaheshmaheshwaran/pacer-app</li><li>Updates now come from the new address, so you keep getting them automatically</li><li>The About window shows Pacer&#x27;s copyright and license</li></ul>]]></description>
+      <enclosure url="https://github.com/yaheshmaheshwaran/pacer-app/releases/download/v1.5.1/Pacer-1.5.1.dmg" type="application/octet-stream" sparkle:edSignature="u+arUmJwrlce8zq1RN/cro7EQEnfZ0YI7CMaxNguonh32O9QaUzxK+4jRJ4G/9lP4ll9dF9CdmG4qLtwwphuAA==" length="5965100"/>
+    </item>
     <item>
       <title>Version 1.5.0</title>
       <pubDate>Wed, 16 Dec 2026 10:19:40 +0000</pubDate>
       <sparkle:version>6</sparkle:version>
       <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/tag/v1.5.0</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/pacer-app/releases/tag/v1.5.0</sparkle:fullReleaseNotesLink>
       <description><![CDATA[<ul><li>New look: glass cards over a soft blur of your desktop, in light and dark mode</li><li>Big, easy-to-read numbers showing how much each limit rose in the last hour or today</li><li>Small sparklines on the session, weekly and today cards</li><li>The ↗ button on each card jumps straight to its history chart</li><li>Restyled menu bar popover and Settings window</li><li>New app icon</li><li>Works with Reduce Transparency and Reduce Motion</li></ul>]]></description>
-      <enclosure url="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/download/v1.5.0/Pacer-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="IPNEuKAwdZKoPCmnMeWrb5s4HU2AFomW69J3N4kU+zGNsWlBYDtMPCUvoBIAwqVXVIgm0DqeTVg9MM6cTsJZBw==" length="5965058"/>
+      <enclosure url="https://github.com/yaheshmaheshwaran/pacer-app/releases/download/v1.5.0/Pacer-1.5.0.dmg" type="application/octet-stream" sparkle:edSignature="IPNEuKAwdZKoPCmnMeWrb5s4HU2AFomW69J3N4kU+zGNsWlBYDtMPCUvoBIAwqVXVIgm0DqeTVg9MM6cTsJZBw==" length="5965058"/>
     </item>
     <item>
       <title>Version 1.4.0</title>
@@ -25,9 +35,9 @@
       <sparkle:version>5</sparkle:version>
       <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/tag/v1.4.0</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://github.com/yaheshmaheshwaran/pacer-app/releases/tag/v1.4.0</sparkle:fullReleaseNotesLink>
       <description><![CDATA[<ul><li>First public release of Pacer (formerly Claude Pulse)</li><li>Menu bar rings for the 5-hour session and weekly limits, with reset times</li><li>Dashboard with history, speed, pace and projected time to limit</li><li>Small, medium and large desktop widgets</li><li>Notifications for thresholds, pace and upcoming resets</li><li>In-app updates, verified with the developer&#x27;s signing key</li><li>Optional anonymous crash reports (off until you allow them)</li></ul>]]></description>
-      <enclosure url="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/download/v1.4.0/Pacer-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="J4IGNQf9bNP9FcdNqWBkkK155m+Dd6LytHpdxQ4Cy7Yy2UDfcvgbTHnNeIsAjlw+cDNtMpTcqovpuEsChTrBDg==" length="4890287"/>
+      <enclosure url="https://github.com/yaheshmaheshwaran/pacer-app/releases/download/v1.4.0/Pacer-1.4.0.dmg" type="application/octet-stream" sparkle:edSignature="J4IGNQf9bNP9FcdNqWBkkK155m+Dd6LytHpdxQ4Cy7Yy2UDfcvgbTHnNeIsAjlw+cDNtMpTcqovpuEsChTrBDg==" length="4890287"/>
     </item>
   </channel>
 </rss>

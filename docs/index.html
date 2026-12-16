@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/icon.png">
 <meta property="og:title" content="Pacer: Claude usage limits in your Mac's menu bar">
 <meta property="og:description" content="Free menu bar app and widgets for your Claude Pro/Max session and weekly limits.">
-<meta property="og:image" content="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/assets/icon.png">
+<meta property="og:image" content="https://yaheshmaheshwaran.github.io/pacer-app/assets/icon.png">
 <style>
   /* Colours come from the app's PulseTheme (Shared/RingsView.swift). */
   :root {
@@ -316,7 +316,7 @@
     <a href="#install">Install</a>
     <a href="#how">How it works</a>
     <a href="status/">Status</a>
-    <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker">GitHub</a>
+    <a href="https://github.com/yaheshmaheshwaran/pacer-app">GitHub</a>
   </nav>
 </header>
 
@@ -327,7 +327,7 @@
       <p class="lead">Pacer puts your Claude Pro and Max limits in the Mac menu bar: the 5-hour session, the weekly limit,
         when each one resets, and whether you're on pace to run out before it does.</p>
       <div class="cta">
-        <a class="cap hot" href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/latest">
+        <a class="cap hot" href="https://github.com/yaheshmaheshwaran/pacer-app/releases/latest">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5V10.5M4.8 7.6L8 10.8L11.2 7.6M3 13.5H13"/></svg>
           Download for Mac<small id="ver"></small></a>
         <a class="cap" href="#install">Install with Homebrew</a>
@@ -423,7 +423,7 @@
     <aside class="tinted new" aria-labelledby="new-title">
       <div>
         <h2 id="new-title">What's new in 1.5</h2>
-        <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/tag/v1.5.0">Release notes</a>
+        <a href="https://github.com/yaheshmaheshwaran/pacer-app/releases/tag/v1.5.0">Release notes</a>
       </div>
       <ul>
         <li>Glass cards over a soft blur of your desktop, in light and dark mode</li>
@@ -466,7 +466,7 @@
         <div class="glass card">
           <h3>Download</h3>
           <ol>
-            <li><div>Download <code>Pacer-x.y.z.dmg</code> from the <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/latest">latest release</a>, open it and drag Pacer to Applications.</div></li>
+            <li><div>Download <code>Pacer-x.y.z.dmg</code> from the <a href="https://github.com/yaheshmaheshwaran/pacer-app/releases/latest">latest release</a>, open it and drag Pacer to Applications.</div></li>
             <li><div>Open Pacer. macOS says it can't verify the developer. <span>This is expected: see below.</span> Click <b>Done</b>.</div></li>
             <li><div>Go to <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b> next to "Pacer was blocked".</div></li>
             <li><div>When asked about the "Claude Code-credentials" Keychain item, click <b>Always Allow</b>.</div></li>
@@ -476,7 +476,7 @@
           <h3>Homebrew</h3>
           <div class="cmd">
             <div class="cmd-head"><span>Paste into Terminal:</span><button class="cap" type="button" data-copy="brew-cmd">Copy</button></div>
-            <pre id="brew-cmd">brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/Claude-limit-tracker
+            <pre id="brew-cmd">brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/pacer-app
 brew install --cask yaheshmaheshwaran/pacer/pacer</pre>
           </div>
           <p class="fine">Then do steps 2–4 on the left once. After that, Pacer updates itself.</p>
@@ -515,11 +515,11 @@ brew install --cask yaheshmaheshwaran/pacer/pacer</pre>
           <summary>What does Pacer send, and to whom?</summary>
           <p>Your sign-in goes only to api.anthropic.com, to fetch your usage. If you allow it, Pacer checks GitHub for updates
             and sends anonymous crash reports. It never sends your sign-in, usage numbers or name to anyone else.
-            Details are in the <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/PRIVACY.md">privacy policy</a>.</p>
+            Details are in the <a href="https://github.com/yaheshmaheshwaran/pacer-app/blob/main/PRIVACY.md">privacy policy</a>.</p>
         </details>
         <details class="glass">
           <summary>Does it cost anything?</summary>
-          <p>No. Pacer is free to use, with no ads, accounts or in-app purchases. Its code is public to read, but it isn't open source: see the <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/LICENSE">license</a>.</p>
+          <p>No. Pacer is free to use, with no ads, accounts or in-app purchases. Its code is public to read, but it isn't open source: see the <a href="https://github.com/yaheshmaheshwaran/pacer-app/blob/main/LICENSE">license</a>.</p>
         </details>
         <details class="glass">
           <summary>What if Anthropic changes how usage is reported?</summary>
@@ -534,12 +534,12 @@ brew install --cask yaheshmaheshwaran/pacer/pacer</pre>
 <footer class="wrap">
   <div class="glass">
     <div class="links">
-      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker">Source code</a>
-      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases">Releases</a>
+      <a href="https://github.com/yaheshmaheshwaran/pacer-app">Source code</a>
+      <a href="https://github.com/yaheshmaheshwaran/pacer-app/releases">Releases</a>
       <a href="status/">Project status</a>
-      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/PRIVACY.md">Privacy</a>
-      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/LICENSE">License</a>
-      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/issues">Report a problem</a>
+      <a href="https://github.com/yaheshmaheshwaran/pacer-app/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/yaheshmaheshwaran/pacer-app/blob/main/LICENSE">License</a>
+      <a href="https://github.com/yaheshmaheshwaran/pacer-app/issues">Report a problem</a>
     </div>
     <span>© 2026 Yahesh M. All rights reserved. Pacer is unofficial and not affiliated with Anthropic.</span>
   </div>
@@ -582,7 +582,7 @@ brew install --cask yaheshmaheshwaran/pacer/pacer</pre>
   if (tag) {
     show(tag);
   } else {
-    fetch("https://api.github.com/repos/yaheshmaheshwaran/Claude-limit-tracker/releases/latest",
+    fetch("https://api.github.com/repos/yaheshmaheshwaran/pacer-app/releases/latest",
           { headers: { Accept: "application/vnd.github+json" } })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {

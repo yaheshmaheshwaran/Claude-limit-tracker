@@ -1,4 +1,4 @@
-<a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/">
+<a href="https://yaheshmaheshwaran.github.io/pacer-app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-dark.png">
     <img src="docs/assets/readme-light.png" alt="Pacer: know how much Claude you have left. A Mac menu bar app showing your Claude session and weekly limits.">
@@ -10,18 +10,18 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/yaheshmaheshwaran/Claude-limit-tracker?label=version&color=D97757" alt="Latest version"></a>
-  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/"><img src="https://img.shields.io/github/downloads/yaheshmaheshwaran/Claude-limit-tracker/total?color=C6A77C" alt="Downloads"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/yaheshmaheshwaran/pacer-app?label=version&color=D97757" alt="Latest version"></a>
+  <a href="https://yaheshmaheshwaran.github.io/pacer-app/status/"><img src="https://img.shields.io/github/downloads/yaheshmaheshwaran/pacer-app/total?color=C6A77C" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-6E6259" alt="macOS 14 or later">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-all_rights_reserved-6E6259" alt="License: all rights reserved"></a>
-  <a href="../../actions/workflows/tests.yml"><img src="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="../../actions/workflows/tests.yml"><img src="https://github.com/yaheshmaheshwaran/pacer-app/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
 <p align="center">
-  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"><b>Website</b></a> ·
+  <a href="https://yaheshmaheshwaran.github.io/pacer-app/"><b>Website</b></a> ·
   <a href="#-get-started"><b>Install</b></a> ·
   <a href="#%EF%B8%8F-how-it-works"><b>How it works</b></a> ·
-  <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/"><b>Project status</b></a> ·
+  <a href="https://yaheshmaheshwaran.github.io/pacer-app/status/"><b>Project status</b></a> ·
   <a href="PRIVACY.md"><b>Privacy</b></a>
 </p>
 
@@ -61,7 +61,7 @@ That's it. Pacer appears in your menu bar. To add a widget, right-click the desk
 <br>
 
 ```sh
-brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/Claude-limit-tracker
+brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/pacer-app
 brew install --cask yaheshmaheshwaran/pacer/pacer
 ```
 

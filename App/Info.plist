@@ -44,7 +44,7 @@
 	<key>PulseAppGroup</key>
 	<string>$(APP_GROUP_ID)</string>
 	<key>SUFeedURL</key>
-	<string>https://yaheshmaheshwaran.github.io/Claude-limit-tracker/appcast.xml</string>
+	<string>https://yaheshmaheshwaran.github.io/pacer-app/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>8Qnsiihzrc2YpQDHbxR2Hlh6G32D1lj3PmIAC4gnwTw=</string>
 	<key>SentryDSN</key>

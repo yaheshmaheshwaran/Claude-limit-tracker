@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REPO_URL="https://github.com/yaheshmaheshwaran/Claude-limit-tracker"
+REPO_URL="https://github.com/yaheshmaheshwaran/pacer-app"
 TEAM="SYFN8ZQGV3"
 OUT=".build/release"
 DD="$OUT/DerivedData"
@@ -186,7 +186,7 @@ cask "pacer" do
   url "$REPO_URL/releases/download/v#{version}/Pacer-#{version}.dmg"
   name "Pacer"
   desc "Menu bar monitor for Claude Pro and Max usage limits"
-  homepage "https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"
+  homepage "https://yaheshmaheshwaran.github.io/pacer-app/"
 
   livecheck do
     url :url
