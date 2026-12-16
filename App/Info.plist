@@ -48,6 +48,6 @@
 	<key>SUPublicEDKey</key>
 	<string>8Qnsiihzrc2YpQDHbxR2Hlh6G32D1lj3PmIAC4gnwTw=</string>
 	<key>SentryDSN</key>
-	<string></string>
+	<string>https://f79ae0604a904b75f037251e7c528d8c@o4512609813004288.ingest.us.sentry.io/4512609839218688</string>
 </dict>
 </plist>

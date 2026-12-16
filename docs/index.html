@@ -2,11 +2,290 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pacer</title>
-<meta http-equiv="refresh" content="0; url=status/">
-<link rel="canonical" href="status/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacer · Claude usage limits in your Mac's menu bar</title>
+<meta name="description" content="Pacer is a free, open-source macOS menu bar app and widget that shows your Claude Pro and Max usage limits, when they reset, and whether you're on pace to run out.">
+<link rel="icon" href="assets/icon.png">
+<meta property="og:title" content="Pacer: Claude usage limits in your Mac's menu bar">
+<meta property="og:description" content="Free, open-source menu bar app and widgets for your Claude Pro/Max session and weekly limits.">
+<meta property="og:image" content="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/assets/icon.png">
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f6;
+    --surface-1: #ffffff;
+    --surface-2: #eeeeee;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --hairline: #e7e7e7;
+    --accent: #257de0;
+    --accent-hover: #1f6cc4;
+    --on-accent: #ffffff;
+    --track: #e3e3e3;
+    --radius: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #101010;
+      --surface-1: #191919;
+      --surface-2: #232323;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --hairline: #303030;
+      --accent: #338ced;
+      --accent-hover: #5aa3f2;
+      --on-accent: #0b0b0b;
+      --track: #333333;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary); line-height: 1.5; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: inherit; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .top nav { display: flex; gap: 18px; font-size: 14px; }
+  .top nav a { color: var(--text-secondary); text-decoration: none; }
+  .top nav a:hover { color: var(--text-primary); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding-top: 48px; padding-bottom: 64px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; } }
+  .hero h1 { font-size: 46px; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 16px; }
+  @media (max-width: 520px) { .hero h1 { font-size: 34px; } }
+  .hero p.lead { font-size: 18px; color: var(--text-secondary); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600;
+         font-size: 15px; text-decoration: none; border: 1px solid transparent; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary { border-color: var(--hairline); color: var(--text-primary); background: var(--surface-1); }
+  .btn.secondary:hover { border-color: var(--text-secondary); }
+  .fine { font-size: 13px; color: var(--text-secondary); margin-top: 14px; }
+
+  /* Illustration of the menu bar popover */
+  figure { margin: 0; }
+  .popover { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: 18px; padding: 18px;
+             box-shadow: 0 18px 50px rgba(0,0,0,.12); max-width: 360px; margin: 0 auto; }
+  .popover .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .popover .head b { font-size: 15px; }
+  .popover .head span { font-size: 12px; color: var(--text-secondary); }
+  .rings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ring-card { background: var(--surface-2); border-radius: 12px; padding: 14px 10px; text-align: center; }
+  .ring { --p: 0; width: 92px; height: 92px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center;
+          background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--track) 0); }
+  .ring::before { content: ""; grid-area: 1 / 1; width: 74px; height: 74px; border-radius: 50%; background: var(--surface-2); }
+  .ring strong { grid-area: 1 / 1; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .ring-card .name { font-size: 13px; font-weight: 600; }
+  .ring-card .reset { font-size: 12px; color: var(--text-secondary); }
+  .advice { margin-top: 10px; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .advice b { display: block; font-size: 13px; }
+  .advice span { color: var(--text-secondary); }
+  figcaption { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+
+  /* Sections */
+  section.block { padding: 56px 0; border-top: 1px solid var(--hairline); }
+  section.block h2 { font-size: 28px; letter-spacing: -0.015em; margin: 0 0 8px; }
+  section.block > .wrap > p.intro { color: var(--text-secondary); margin: 0 0 28px; max-width: 40em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 18px; }
+  .card h3 { font-size: 15px; margin: 0 0 6px; }
+  .card p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+  .install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .install { grid-template-columns: 1fr; } }
+  .install ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  .install li { margin: 6px 0; }
+  .install li span { color: var(--text-secondary); }
+  .cmd { margin-top: 4px; }
+  .cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; font-size: 14px; color: var(--text-secondary); }
+  .cmd pre { margin: 8px 0 0; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; line-height: 1.7; overflow-x: auto; }
+  .copy { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 7px; cursor: pointer;
+          background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--hairline); }
+  .copy:hover { border-color: var(--text-secondary); }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+  .steps .card::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 24px; height: 24px;
+                         border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+
+  h2.spaced { margin-bottom: 20px !important; }
+  details { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  details p { color: var(--text-secondary); font-size: 14px; margin: 10px 0 0; }
+
+  footer { border-top: 1px solid var(--hairline); padding: 28px 0 48px; font-size: 13px; color: var(--text-secondary); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+</style>
 </head>
 <body>
-<p><a href="status/">Pacer project status</a></p>
+
+<header class="wrap top">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Pacer</a>
+  <nav aria-label="Site">
+    <a href="#install">Install</a>
+    <a href="#how">How it works</a>
+    <a href="status/">Status</a>
+    <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Know how much Claude you have left.</h1>
+      <p class="lead">Pacer puts your Claude Pro and Max limits in the Mac menu bar: the 5-hour session, the weekly limit,
+        when each one resets, and whether you're on pace to run out before it does.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/latest">Download for Mac</a>
+        <a class="btn secondary" href="#install">Install with Homebrew</a>
+      </div>
+      <p class="fine">Free and open source · macOS 14 Sonoma or later · Apple silicon and Intel</p>
+    </div>
+
+    <figure>
+      <div class="popover" aria-hidden="true">
+        <div class="head"><b>Pacer</b><span>Updated just now</span></div>
+        <div class="rings">
+          <div class="ring-card">
+            <div class="ring" style="--p: 38"><strong>38%</strong></div>
+            <div class="name">5-hour session</div>
+            <div class="reset">resets in 2 h 14 min</div>
+          </div>
+          <div class="ring-card">
+            <div class="ring" style="--p: 61"><strong>61%</strong></div>
+            <div class="name">Weekly</div>
+            <div class="reset">resets Thu 9:00</div>
+          </div>
+        </div>
+        <div class="advice"><b>On pace</b><span>At this speed, your weekly limit lasts until it resets.</span></div>
+      </div>
+      <figcaption>Illustration with example numbers. Pacer's popover shows your own.</figcaption>
+    </figure>
+  </div>
+
+  <section class="block" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Everything about your limits, at a glance</h2>
+      <p class="intro">No more finding out mid-task that you've hit a limit.</p>
+      <div class="grid">
+        <div class="card"><h3>Menu bar rings</h3><p>Session and weekly usage, always visible, with the time to each reset.</p></div>
+        <div class="card"><h3>Pace and projections</h3><p>How fast you're using each limit, and when you'll run out at that speed.</p></div>
+        <div class="card"><h3>Desktop widgets</h3><p>Small, medium and large widgets, with a refresh button.</p></div>
+        <div class="card"><h3>Timely notifications</h3><p>When you cross your thresholds, when you're on pace to run out, and just before a reset.</p></div>
+        <div class="card"><h3>Dashboard and history</h3><p>Charts of your usage over time, plus advice based on how you actually work.</p></div>
+        <div class="card"><h3>Safe updates</h3><p>New versions install from inside the app, each verified against the developer's signing key.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <p class="intro">You need a Claude Pro or Max plan, and <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>
+        signed in once (run <code>claude</code> in Terminal). Pacer reuses that sign-in.</p>
+      <div class="install">
+        <div class="card">
+          <h3>Download</h3>
+          <ol>
+            <li>Download <code>Pacer-x.y.z.dmg</code> from the <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases/latest">latest release</a>, open it and drag Pacer to Applications.</li>
+            <li>Open Pacer. macOS says it can't verify the developer. <span>This is expected: see below.</span> Click <b>Done</b>.</li>
+            <li>Go to <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b> next to "Pacer was blocked".</li>
+            <li>When asked about the "Claude Code-credentials" Keychain item, click <b>Always Allow</b>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Homebrew</h3>
+          <div class="cmd">
+            <div class="cmd-head"><span>Paste into Terminal:</span><button class="copy" type="button" data-copy="brew-cmd">Copy</button></div>
+            <pre id="brew-cmd">brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/Claude-limit-tracker
+brew install --cask yaheshmaheshwaran/pacer/pacer</pre>
+          </div>
+          <p class="fine">Then do steps 2–4 on the left once. After that, Pacer updates itself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="intro">Everything runs on your Mac. There is no Pacer account and no Pacer server.</p>
+      <div class="steps">
+        <div class="card"><h3>Reuses your sign-in</h3><p>Reads Claude Code's sign-in from your Keychain, read-only, and keeps it in memory only.</p></div>
+        <div class="card"><h3>Asks Anthropic</h3><p>Every few minutes, requests the same usage data Claude Code's <code>/usage</code> shows.</p></div>
+        <div class="card"><h3>Works out your pace</h3><p>Speed, projections and advice are calculated on your Mac from Pacer's own history.</p></div>
+        <div class="card"><h3>Shows it everywhere</h3><p>Menu bar, dashboard, widgets and notifications all read the same local data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" class="spaced">Questions</h2>
+      <details>
+        <summary>Is Pacer made by Anthropic?</summary>
+        <p>No. Pacer is an independent, unofficial app. It is not affiliated with, endorsed by or supported by Anthropic. "Claude" is a trademark of Anthropic.</p>
+      </details>
+      <details>
+        <summary>Why does macOS warn me the first time?</summary>
+        <p>Pacer is free and signed with a free Apple developer certificate. Apple's notarization needs a paid membership,
+          so macOS asks you to confirm the first launch once. All the source code is public: you can read it or build it yourself.</p>
+      </details>
+      <details>
+        <summary>What does Pacer send, and to whom?</summary>
+        <p>Your sign-in goes only to api.anthropic.com, to fetch your usage. If you allow it, Pacer checks GitHub for updates
+          and sends anonymous crash reports. It never sends your sign-in, usage numbers or name to anyone else.
+          Details are in the <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/PRIVACY.md">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Does it cost anything?</summary>
+        <p>No. Pacer is free and MIT-licensed, with no ads, accounts or in-app purchases.</p>
+      </details>
+      <details>
+        <summary>What if Anthropic changes how usage is reported?</summary>
+        <p>Pacer uses the same data source as Claude Code's <code>/usage</code>, which isn't officially documented. If its
+          format changes, Pacer tells you so instead of showing wrong numbers, and an update fixes it.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker">Source code</a>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/releases">Releases</a>
+      <a href="status/">Project status</a>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/issues">Report a problem</a>
+    </div>
+    Pacer is unofficial and not affiliated with Anthropic. MIT License.
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("button.copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+      } catch {
+        btn.textContent = "Select and copy";
+      }
+      setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+    });
+  });
+</script>
 </body>
 </html>

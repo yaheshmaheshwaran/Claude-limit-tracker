@@ -26,7 +26,7 @@ Before anything leaves your Mac, Pacer removes:
 - your home-folder path, which contains your macOS user name
 - anything that looks like a sign-in token
 
-Pacer never puts your Claude sign-in, your usage numbers or your settings into a report. It collects no network activity, screenshots or performance traces. The Sentry project is set not to store IP addresses.
+Pacer never puts your Claude sign-in, your usage numbers or your settings into a report. It collects no network activity, screenshots or performance traces. The Sentry project is set not to store IP addresses. Sentry stores reports in the United States. Reports waiting to be sent are kept in `~/Library/Caches/com.yahesh.claudepulse`.
 
 ## What Pacer stores
 

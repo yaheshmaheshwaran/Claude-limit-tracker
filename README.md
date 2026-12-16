@@ -4,6 +4,8 @@
 
 **See your Claude Pro/Max usage limits at a glance: menu bar, dashboard and desktop widgets for macOS.**
 
+**[Website](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/)** · **[Download](../../releases/latest)** · **[Project status](https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/)**
+
 Pacer shows your 5-hour session and weekly limits, when they reset, how fast you're using them, and whether you're on pace to run out before the reset.
 
 > Pacer is an independent, unofficial app. It is not affiliated with, endorsed by, or supported by Anthropic. "Claude" is a trademark of Anthropic.
@@ -34,6 +36,17 @@ Pacer shows your 5-hour session and weekly limits, when they reset, how fast you
 6. Optional: right-click the desktop › **Edit Widgets** › search for **Pacer**.
 
 You only do steps 3–5 once. Updates install from inside the app.
+
+### Or with Homebrew
+
+```sh
+brew tap yaheshmaheshwaran/pacer https://github.com/yaheshmaheshwaran/Claude-limit-tracker
+```
+```sh
+brew install --cask yaheshmaheshwaran/pacer/pacer
+```
+
+Then do steps 3–5 above once. Pacer updates itself after that.
 
 ### Why does macOS warn me?
 
@@ -94,6 +107,8 @@ Signing settings are in `Config/Signing.xcconfig`. To sign with your own team, s
 - `App/Views/`: dashboard, menu bar popover, settings
 - `Widget/`: small, medium and large widgets
 - `Tests/PacerTests/`: unit tests
+- `docs/`: the website and status page (GitHub Pages)
+- `Casks/`: the Homebrew cask, updated by `Tools/release.sh`
 
 ## License
 

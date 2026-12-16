@@ -35,6 +35,11 @@ enum CrashReporting {
             #else
             o.environment = "production"
             #endif
+            // Keep Sentry's queue in Pacer's own cache folder, not the shared
+            // ~/Library/Caches/io.sentry, so uninstalling removes it cleanly.
+            if let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
+                o.cacheDirectoryPath = caches.appendingPathComponent(Bundle.main.bundleIdentifier ?? "com.yahesh.claudepulse").path
+            }
             o.sendDefaultPii = false
             o.enableAutoSessionTracking = true       // release health: active users, crash-free %
             o.enableCrashHandler = true
@@ -97,7 +102,7 @@ enum CrashReporting {
 
     static func scrub(_ crumb: Breadcrumb) -> Breadcrumb? {
         crumb.message = scrub(crumb.message)
-        crumb.data = nil
+        for key in crumb.data?.keys.map({ $0 }) ?? [] { crumb.setData(value: nil, key: key) }
         return crumb
     }
 }

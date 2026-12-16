@@ -1,7 +1,8 @@
 #!/bin/bash
 # Prepares a Pacer release on this Mac:
 #   runs the tests → builds the signed Release app → checks it → makes the DMG →
-#   signs the DMG for Sparkle → adds the release to appcast.xml.
+#   signs the DMG for Sparkle → adds the release to appcast.xml → updates the
+#   Homebrew cask (Casks/pacer.rb).
 # It never runs git and never talks to GitHub. At the end it prints the
 # commands for you to run yourself.
 #
@@ -155,6 +156,64 @@ open(path, "w", encoding="utf-8").write(text)
 PY
 xmllint --noout appcast.xml || fail "appcast.xml is not valid XML"
 
+# ---------------------------------------------------------------- Homebrew
+# This repo doubles as a Homebrew tap: Casks/pacer.rb always describes the latest DMG.
+step "Updating the Homebrew cask"
+SHA256=$(awk '{print $1}' "$DMG.sha256")
+case "${MIN_OS%%.*}" in
+  14) MACOS_SYMBOL=sonoma ;;
+  15) MACOS_SYMBOL=sequoia ;;
+  26) MACOS_SYMBOL=tahoe ;;
+  *)  MACOS_SYMBOL="" ;;
+esac
+[ -n "$MACOS_SYMBOL" ] || fail "no Homebrew name for macOS $MIN_OS: add it to the case list in release.sh"
+mkdir -p Casks
+cat > Casks/pacer.rb <<EOF
+cask "pacer" do
+  version "$VERSION"
+  sha256 "$SHA256"
+
+  url "$REPO_URL/releases/download/v#{version}/Pacer-#{version}.dmg"
+  name "Pacer"
+  desc "Menu bar monitor for Claude Pro and Max usage limits"
+  homepage "https://yaheshmaheshwaran.github.io/Claude-limit-tracker/"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  auto_updates true
+  depends_on macos: ">= :$MACOS_SYMBOL"
+
+  app "Pacer.app"
+
+  uninstall quit: "com.yahesh.claudepulse"
+
+  zap trash: [
+    "~/Library/Application Support/ClaudePulse",
+    "~/Library/Caches/com.yahesh.claudepulse",
+    "~/Library/Containers/com.yahesh.claudepulse.widget",
+    "~/Library/Group Containers/$TEAM.com.yahesh.claudepulse",
+    "~/Library/HTTPStorages/com.yahesh.claudepulse",
+    "~/Library/Preferences/com.yahesh.claudepulse.plist",
+  ]
+
+  caveats <<~EOS
+    Pacer is free and signed with a free Apple certificate, so it is not notarized.
+    The first time you open it, macOS blocks it: open
+      System Settings › Privacy & Security
+    and click "Open Anyway". After that, Pacer updates itself.
+
+    Pacer needs Claude Code installed and signed in once (run: claude).
+
+    If you installed the status-line feed, remove it in Pacer › Settings › Data
+    before uninstalling.
+  EOS
+end
+EOF
+ruby -c Casks/pacer.rb >/dev/null || fail "Casks/pacer.rb is not valid Ruby"
+
 # ---------------------------------------------------------------- next steps
 cat <<EOF
 
@@ -162,6 +221,7 @@ cat <<EOF
     $DMG
     $DMG.sha256
     appcast.xml now offers $VERSION to existing users.
+    Casks/pacer.rb now installs $VERSION with Homebrew.
 
 Now run these yourself, one at a time, in this order.
 The DMG must be on GitHub before the feed that points to it.
@@ -176,7 +236,7 @@ Then create the GitHub release (either way):
     › attach $DMG_NAME and $DMG_NAME.sha256 from $OUT › Publish release
   • Or:  gh release create $TAG "$DMG" "$DMG.sha256" --title "Pacer $VERSION" --verify-tag --generate-notes
 
-Last, publish the feed so installed copies see the update:
+Last, publish the feed and the Homebrew cask so users see the update:
 
   git push
 EOF
