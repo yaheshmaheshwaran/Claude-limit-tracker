@@ -13,7 +13,7 @@ struct DailyBarsChart: View {
                 BarMark(x: .value("Day", d.day, unit: .day),
                         y: .value("% of weekly", d.consumedPercent))
                     .foregroundStyle(LinearGradient(colors: PulseTheme.dailyColors, startPoint: .bottom, endPoint: .top))
-                    .cornerRadius(compact ? 2 : 4)
+                    .cornerRadius(compact ? 2 : 6)
             }
             if let budget, budget > 0 {
                 RuleMark(y: .value("Even pace", budget))
@@ -55,8 +55,13 @@ struct UtilizationLineChart: View {
                     .interpolationMethod(.monotone)
                 LineMark(x: .value("Time", p.date), y: .value("Used", p.value))
                     .foregroundStyle(LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing))
-                    .lineStyle(StrokeStyle(lineWidth: compact ? 1.5 : 2.2, lineCap: .round))
+                    .lineStyle(StrokeStyle(lineWidth: compact ? 1.4 : 1.8, lineCap: .round))
                     .interpolationMethod(.monotone)
+            }
+            if let last = points.last, !compact {
+                PointMark(x: .value("Time", last.date), y: .value("Used", last.value))
+                    .foregroundStyle(Color.primary)
+                    .symbolSize(40)
             }
         }
         .chartYScale(domain: 0...100)

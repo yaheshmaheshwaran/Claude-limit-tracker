@@ -201,4 +201,43 @@ final class AnalyticsTests: XCTestCase {
         let data = try SharedStore.encoder.encode(state)
         XCTAssertEqual(try SharedStore.decoder.decode(PulseState.self, from: data), state)
     }
+
+    // MARK: Card details
+
+    private func pts(_ values: [(TimeInterval, Double)]) -> [SeriesPoint] {
+        values.map { SeriesPoint(date: now.addingTimeInterval($0.0), value: $0.1) }
+    }
+
+    func testChangeOverLastHour() throws {
+        let series = pts([(-2 * hour, 10), (-1.2 * hour, 30), (-0.5 * hour, 34), (0, 36)])
+        XCTAssertEqual(try XCTUnwrap(UsageAnalytics.change(in: series, over: hour, now: now)), 6, accuracy: 1e-9)
+    }
+
+    func testChangeIsNilAcrossReset() {
+        let series = pts([(-1.5 * hour, 80), (-0.5 * hour, 2), (0, 6)])
+        XCTAssertNil(UsageAnalytics.change(in: series, over: hour, now: now))
+    }
+
+    func testChangeIsNilWithoutOldEnoughSample() {
+        XCTAssertNil(UsageAnalytics.change(in: pts([(-0.5 * hour, 4), (0, 6)]), over: hour, now: now))
+        XCTAssertNil(UsageAnalytics.change(in: pts([(-5 * hour, 4), (0, 6)]), over: hour, now: now),
+                     "a sample from five hours ago says nothing about the last hour")
+    }
+
+    func testLevelBucketsKeepHighestValue() {
+        let series = pts([(-3.5 * hour, 5), (-3.2 * hour, 9), (-0.5 * hour, 40), (-10 * hour, 99)])
+        let b = UsageAnalytics.levelBuckets(series, from: now.addingTimeInterval(-4 * hour), to: now, count: 4)
+        XCTAssertEqual(b, [9, 0, 0, 40])
+    }
+
+    func testIncreaseBucketsCountResetAsNewValue() {
+        let series = pts([(-3.5 * hour, 50), (-2.5 * hour, 56), (-1.5 * hour, 3), (-0.5 * hour, 5)])
+        let b = UsageAnalytics.increaseBuckets(series, from: now.addingTimeInterval(-4 * hour), to: now, count: 4)
+        XCTAssertEqual(b, [0, 6, 3, 2])
+    }
+
+    func testBucketsHandleEmptyRange() {
+        XCTAssertEqual(UsageAnalytics.levelBuckets(pts([(0, 1)]), from: now, to: now, count: 4), [])
+        XCTAssertEqual(UsageAnalytics.increaseBuckets([], from: now.addingTimeInterval(-hour), to: now, count: 0), [])
+    }
 }

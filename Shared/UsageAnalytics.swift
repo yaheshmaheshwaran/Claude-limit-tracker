@@ -186,4 +186,77 @@ enum UsageAnalytics {
         let step = Double(pts.count - 1) / Double(max - 1)
         return (0..<max).map { pts[Int((Double($0) * step).rounded())] }
     }
+
+    // MARK: Card details (recent change and sparklines)
+
+    /// How much the value rose over the last `interval`: the latest value minus the last one
+    /// observed at or before the interval's start. Nil when there is no sample from then
+    /// (none, or only one more than twice as old), or when the window reset in between,
+    /// because a value from the previous window is not comparable.
+    static func change(in pts: [SeriesPoint], over interval: TimeInterval, now: Date) -> Double? {
+        let start = now.addingTimeInterval(-interval)
+        guard let last = pts.last(where: { $0.date <= now }),
+              let base = pts.last(where: { $0.date <= start }),
+              base.date >= start.addingTimeInterval(-interval) else { return nil }
+        let span = pts.filter { $0.date >= base.date && $0.date <= last.date }
+        for (a, b) in zip(span, span.dropFirst()) where b.value < a.value - 0.5 { return nil }
+        return last.value - base.value
+    }
+
+    /// The highest value in each of `count` equal time buckets from `from` to `to`; 0 where empty.
+    static func levelBuckets(_ pts: [SeriesPoint], from: Date, to: Date, count: Int) -> [Double] {
+        guard count > 0, to > from else { return [] }
+        var out = [Double](repeating: 0, count: count)
+        for p in pts {
+            guard let i = bucket(p.date, from: from, to: to, count: count) else { continue }
+            out[i] = max(out[i], p.value)
+        }
+        return out
+    }
+
+    /// The sum of increases in each of `count` equal time buckets. After a reset (the value
+    /// falls), the new value counts as the increase, as in `dailyUsage`.
+    static func increaseBuckets(_ pts: [SeriesPoint], from: Date, to: Date, count: Int) -> [Double] {
+        guard count > 0, to > from else { return [] }
+        var out = [Double](repeating: 0, count: count)
+        let sorted = pts.sorted { $0.date < $1.date }
+        for (a, b) in zip(sorted, sorted.dropFirst()) {
+            guard let i = bucket(b.date, from: from, to: to, count: count) else { continue }
+            out[i] += b.value >= a.value ? b.value - a.value : b.value
+        }
+        return out
+    }
+
+    private static func bucket(_ t: Date, from: Date, to: Date, count: Int) -> Int? {
+        guard t >= from, t <= to else { return nil }
+        let f = t.timeIntervalSince(from) / to.timeIntervalSince(from)
+        return min(count - 1, Int(f * Double(count)))
+    }
+}
+
+extension PulseState {
+    /// Session % gained in the last hour ("+6" beside the big number).
+    func sessionChangeLastHour(now: Date = Date()) -> Double? {
+        UsageAnalytics.change(in: sessionSeries, over: 3600, now: now)
+    }
+
+    /// Weekly % gained in the last hour; shown on the Today card.
+    func weeklyChangeLastHour(now: Date = Date()) -> Double? {
+        UsageAnalytics.change(in: weeklySeries, over: 3600, now: now)
+    }
+
+    /// Session level over the last 24 hours, in 18 buckets (tick sparkline).
+    func sessionSparkline(now: Date = Date()) -> [Double] {
+        UsageAnalytics.levelBuckets(sessionSeries, from: now.addingTimeInterval(-24 * 3600), to: now, count: 18)
+    }
+
+    /// Weekly % used on each of the last seven days (wave sparkline).
+    var dailySparkline: [Double] { daily.map(\.consumedPercent) }
+
+    /// Weekly % used in each part of today so far (wave sparkline on the Today card).
+    func todaySparkline(now: Date = Date(), calendar: Calendar = .current) -> [Double] {
+        let start = calendar.startOfDay(for: now)
+        guard now.timeIntervalSince(start) >= 3600 else { return [] }
+        return UsageAnalytics.increaseBuckets(weeklySeries, from: start, to: now, count: 12)
+    }
 }

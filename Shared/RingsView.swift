@@ -42,6 +42,38 @@ enum PulseTheme {
         scheme == .dark ? Color(nsColor: NSColor(hex: 0x141312)) : Color(nsColor: NSColor(hex: 0xECE7DC))
     }
 
+    // MARK: Glass (app windows)
+
+    static func hex(_ v: UInt32) -> Color { Color(nsColor: NSColor(hex: v)) }
+
+    /// Fill of a glass card: near-white over the blurred desktop by day, warm graphite at night.
+    static func glassFill(_ scheme: ColorScheme) -> Color {
+        scheme == .dark ? hex(0x221E1B).opacity(0.62) : Color.white.opacity(0.78)
+    }
+
+    /// Light catching the card's edge: bright at the top, fading towards the bottom.
+    static func glassRim(_ scheme: ColorScheme) -> LinearGradient {
+        LinearGradient(colors: scheme == .dark ? [.white.opacity(0.14), .white.opacity(0.04)]
+                                               : [.white.opacity(0.95), .white.opacity(0.45)],
+                       startPoint: .top, endPoint: .bottom)
+    }
+
+    static func glassShadow(_ scheme: ColorScheme) -> Color {
+        scheme == .dark ? .black.opacity(0.35) : hex(0x46301C).opacity(0.13)
+    }
+
+    /// The "dark glass" card (Today): clay into graphite into sand.
+    static let tintedGlass: [Color] = [hex(0x96482C).opacity(0.82), hex(0x382A24).opacity(0.84), hex(0x765A3C).opacity(0.78)]
+
+    /// Warm wash over the live desktop blur behind the app's windows.
+    static func windowTint(_ scheme: ColorScheme) -> [Color] {
+        scheme == .dark ? [hex(0x2A2420).opacity(0.45), hex(0x141110).opacity(0.62)]
+                        : [hex(0xF6EFE6).opacity(0.42), hex(0xE6D9CA).opacity(0.55)]
+    }
+
+    /// Filled, prominent action (Open Dashboard).
+    static let prominent: [Color] = [hex(0xD0714B), hex(0xA9502E)]
+
     /// Translucent tint laid over the system material for widget backgrounds.
     /// Tint over the widget background. Over the blurred wallpaper it is translucent (glass);
     /// without a backdrop it is a near-solid warm graphite.

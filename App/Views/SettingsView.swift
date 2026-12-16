@@ -10,6 +10,8 @@ struct SettingsView: View {
             AboutSettings().tabItem { Label("Privacy", systemImage: "lock.shield") }
         }
         .padding(20)
+        .tint(PulseTheme.session)
+        .background(GlassBackground().ignoresSafeArea())
     }
 }
 
@@ -53,6 +55,7 @@ private struct GeneralSettings: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .confirmationDialog("Clear all usage history?", isPresented: $confirmClear) {
             Button("Clear History", role: .destructive) { model.clearHistory() }
         } message: {
@@ -92,6 +95,7 @@ private struct DataSourceSettings: View {
             } header: { Text("Claude Code status line (optional)") }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .onAppear { model.refreshBridgeStatus() }
     }
 
@@ -142,6 +146,7 @@ private struct NotificationSettings: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .task { await reload() }
     }
 
@@ -187,6 +192,7 @@ private struct AboutSettings: View {
             }
         }
         .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
         .font(.callout)
     }
 }

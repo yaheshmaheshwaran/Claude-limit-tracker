@@ -12,7 +12,7 @@ struct MenuBarView: View {
         TimelineView(.periodic(from: .now, by: 10)) { ctx in
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Pacer").font(.system(size: 15, weight: .bold, design: .rounded))
+                    Text("Pacer").font(.system(size: 16, weight: .semibold))
                     Spacer()
                     StatusPill(state: s)
                 }
@@ -20,11 +20,11 @@ struct MenuBarView: View {
                 HStack(spacing: 18) {
                     AnimatedPulseRings(state: s)
                         .frame(width: 112, height: 112)
-                    VStack(alignment: .leading, spacing: 9) {
+                    VStack(alignment: .leading, spacing: 8) {
                         row(PulseTheme.session, "Session", Formatting.percent(s.session?.usedPercent),
-                            "↻ \(Formatting.countdown(to: s.session?.resetsAt, now: ctx.date)) · \(Formatting.resetTime(s.session?.resetsAt, now: ctx.date))")
+                            "\(Formatting.countdown(to: s.session?.resetsAt, now: ctx.date)) · \(Formatting.resetTime(s.session?.resetsAt, now: ctx.date))")
                         row(PulseTheme.weekly, "Weekly", Formatting.percent(s.weekly?.usedPercent),
-                            "↻ \(Formatting.countdown(to: s.weekly?.resetsAt, now: ctx.date)) · \(Formatting.resetTime(s.weekly?.resetsAt, now: ctx.date))")
+                            "\(Formatting.countdown(to: s.weekly?.resetsAt, now: ctx.date)) · \(Formatting.resetTime(s.weekly?.resetsAt, now: ctx.date))")
                         row(PulseTheme.daily, "Today", Formatting.percent(s.today?.consumedPercent, digits: 1),
                             "estimate · share \(Formatting.percent(s.today?.evenPaceBudgetPercent, digits: 1))")
                     }
@@ -38,9 +38,9 @@ struct MenuBarView: View {
 
                 if let rec = s.topRecommendation {
                     RecommendationRow(rec: rec, showBasis: false)
-                        .padding(10)
+                        .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.05)))
+                        .glassChip(radius: 18)
                 }
 
                 HStack {
@@ -49,13 +49,19 @@ struct MenuBarView: View {
                     } label: {
                         Label(model.isRefreshing ? "Refreshing…" : "Refresh", systemImage: "arrow.clockwise")
                     }
+                    .buttonStyle(GlassCapsuleStyle())
                     .disabled(model.isRefreshing)
                     Spacer()
                     Button {
                         openWindow(id: "dashboard"); NSApp.activate(ignoringOtherApps: true)
-                    } label: { Label("Open Dashboard", systemImage: "rectangle.grid.2x2") }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text("Open Dashboard")
+                            Text("⌘D").fontWeight(.medium).opacity(0.8)
+                        }
+                    }
                     .keyboardShortcut("d")
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(GlassCapsuleStyle(prominent: true))
                 }
                 if CrashReporting.isConfigured && settings.crashReportingConsent == nil {
                     CrashReportingPrompt(consent: $settings.crashReportingConsent)
@@ -63,13 +69,14 @@ struct MenuBarView: View {
                 if let version = updater.availableVersion {
                     HStack {
                         Label("Pacer \(version) is available", systemImage: "arrow.down.circle.fill")
-                            .foregroundStyle(.tint)
+                            .foregroundStyle(PulseTheme.estimate)
                         Spacer()
                         Button("Install…") { updater.checkForUpdates() }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
+                            .buttonStyle(GlassCapsuleStyle())
                     }
                     .font(.callout)
+                    .padding(.leading, 12).padding(.trailing, 6).padding(.vertical, 6)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.session.opacity(0.12)))
                 }
                 HStack {
                     Button("Settings…") { openWindow(id: "settings"); NSApp.activate(ignoringOtherApps: true) }
@@ -82,7 +89,7 @@ struct MenuBarView: View {
                 }
                 .font(.caption)
             }
-            .padding(16)
+            .padding(18)
             .frame(width: 360)
         }
     }
@@ -90,12 +97,14 @@ struct MenuBarView: View {
     private func row(_ color: Color, _ title: String, _ value: String, _ sub: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 6) {
-                Circle().fill(color).frame(width: 7, height: 7).shadow(color: color, radius: 2)
-                Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                Text(value).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
+                Circle().fill(color).frame(width: 7, height: 7)
+                Text(title).font(.callout).foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+                Text(value).font(.system(size: 20, weight: .regular)).tracking(-0.5).monospacedDigit()
             }
-            Text(sub).font(.caption2).foregroundStyle(.secondary).padding(.leading, 13)
+            Text(sub).font(.caption).foregroundStyle(.secondary).padding(.leading, 13)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -113,12 +122,11 @@ private struct CrashReportingPrompt: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
-                Button("No thanks") { consent = false }
-                Button("Allow") { consent = true }.buttonStyle(.borderedProminent)
+                Button("No thanks") { consent = false }.buttonStyle(GlassCapsuleStyle())
+                Button("Allow") { consent = true }.buttonStyle(GlassCapsuleStyle(prominent: true))
             }
-            .controlSize(.small)
         }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.accentColor.opacity(0.08)))
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.session.opacity(0.10)))
     }
 }
