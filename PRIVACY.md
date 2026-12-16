@@ -10,7 +10,7 @@ Pacer runs entirely on your Mac. The developer runs no server. The only data the
 ## What Pacer sends, and where
 
 - **To `api.anthropic.com`:** a request for your account usage, authorised with your sign-in token. This is the same request Claude Code's `/usage` command makes.
-- **To GitHub, only if you allow update checks:** once a day Pacer downloads the small update feed (`appcast.xml`) from `raw.githubusercontent.com`, and the update itself from `github.com` when you choose to install one. Like any web request, this shows GitHub your IP address. No usage data or credentials are sent. Pacer asks before it starts checking, and you can turn it off in **Settings › General › Updates**.
+- **To GitHub, only if you allow update checks:** once a day Pacer downloads the small update feed (`appcast.xml`) from Pacer's GitHub Pages site (`yaheshmaheshwaran.github.io`; version 1.4.0 uses `raw.githubusercontent.com`), and the update itself from `github.com` when you choose to install one. Like any web request, this shows GitHub your IP address. No usage data or credentials are sent. Pacer asks before it starts checking, and you can turn it off in **Settings › General › Updates**.
 - **To Sentry, only if you allow crash reports:** see below.
 - **Nothing else.** No analytics, no advertising, no other third parties.
 

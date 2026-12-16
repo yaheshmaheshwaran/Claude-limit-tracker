@@ -37,7 +37,7 @@ Store that file in a password manager, then delete it. **Never commit it.** `.gi
    - builds the signed Release app and re-signs Sparkle's helpers with the same certificate
    - checks the signature, team, entitlements, version and that no personal paths are in the app
    - makes `Pacer-x.y.z.dmg` and its SHA-256 file
-   - signs the DMG for Sparkle and adds the release to `appcast.xml`
+   - signs the DMG for Sparkle and adds the release to `appcast.xml`, plus the copy in `docs/appcast.xml` that the app reads from GitHub Pages
    - updates the Homebrew cask `Casks/pacer.rb` with the new version and checksum
 4. Run the git and GitHub commands the script prints, in that order. The DMG must be on GitHub before `appcast.xml` and `Casks/pacer.rb` are pushed.
 

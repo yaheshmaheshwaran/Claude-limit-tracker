@@ -162,6 +162,9 @@ text = text.replace(marker, marker + "\n    " + item, 1)
 open(path, "w", encoding="utf-8").write(text)
 PY
 xmllint --noout appcast.xml || fail "appcast.xml is not valid XML"
+# Pacer 1.4.0 reads the feed from raw.githubusercontent.com (blocked by some internet
+# providers); later versions read it from GitHub Pages. Publish the same feed in both places.
+cp appcast.xml docs/appcast.xml
 
 # ---------------------------------------------------------------- Homebrew
 # This repo doubles as a Homebrew tap: Casks/pacer.rb always describes the latest DMG.
@@ -227,7 +230,7 @@ cat <<EOF
 ==> Done. Release files:
     $DMG
     $DMG.sha256
-    appcast.xml now offers $VERSION to existing users.
+    appcast.xml and docs/appcast.xml now offer $VERSION to existing users.
     Casks/pacer.rb now installs $VERSION with Homebrew.
 
 Now run these yourself, one at a time, in this order.
