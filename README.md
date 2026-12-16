@@ -13,7 +13,7 @@
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/yaheshmaheshwaran/Claude-limit-tracker?label=version&color=D97757" alt="Latest version"></a>
   <a href="https://yaheshmaheshwaran.github.io/Claude-limit-tracker/status/"><img src="https://img.shields.io/github/downloads/yaheshmaheshwaran/Claude-limit-tracker/total?color=C6A77C" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-6E6259" alt="macOS 14 or later">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6E6259" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-all_rights_reserved-6E6259" alt="License: all rights reserved"></a>
   <a href="../../actions/workflows/tests.yml"><img src="https://github.com/yaheshmaheshwaran/Claude-limit-tracker/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
 </p>
 
@@ -72,7 +72,7 @@ Then do steps 2–4 above once.
 <summary><b id="why-does-macos-warn-me">🤔 Why does macOS warn me?</b></summary>
 <br>
 
-Pacer is free and signed with a free Apple developer certificate. Apple's notarization needs a paid developer membership, so macOS asks you to confirm the first launch. All of Pacer's source code is here: you can read it or [build it yourself](#%EF%B8%8F-build-from-source).
+Pacer is free and signed with a free Apple developer certificate. Apple's notarization needs a paid developer membership, so macOS asks you to confirm the first launch. All of Pacer's source code is here, so you can read it, or [build it yourself](#%EF%B8%8F-build-from-source) to check it.
 </details>
 
 ## ⚙️ How it works
@@ -129,7 +129,7 @@ Still stuck? [Report a problem](../../issues) and we'll take a look.
 <summary><b>For developers: build, test and project layout</b></summary>
 <br>
 
-Needs Xcode 16 or later.
+You may build the unmodified code only to check it (see the [license](LICENSE)). Needs Xcode 16 or later.
 
 ```sh
 xcodebuild -project ClaudePulse.xcodeproj -scheme ClaudePulse -configuration Release -derivedDataPath DerivedData build
@@ -157,7 +157,15 @@ Signing settings are in `Config/Signing.xcconfig`. To sign with your own team, s
 
 ## 📄 License
 
-Pacer is free and open source under the [MIT License](LICENSE).
+Pacer is **free to use**, and its source code is public so you can see how it works. It is **not open source**: the code is © 2026 Yahesh M, all rights reserved.
+
+| ✅ You can | ❌ You can't (without written permission) |
+| :-- | :-- |
+| Read the source code | Copy or reuse the code, designs or icon |
+| Download the official app and use it, at home or at work | Modify it or build a new app from it |
+| Build the unmodified code to check it | Rebrand, redistribute or sell it |
+
+Full terms are in [LICENSE](LICENSE). Versions up to 1.5.0 were released under the MIT License, and copies of those keep their MIT terms.
 
 ---
 

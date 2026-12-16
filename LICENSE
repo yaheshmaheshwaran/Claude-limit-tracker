@@ -1,21 +1,99 @@
-MIT License
+Pacer License (Source Available, All Rights Reserved)
 
-Copyright (c) 2026 Yahesh M
+Copyright (c) 2026 Yahesh M. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Pacer, including its source code, designs, icons, images, text and
+documentation (together, "the Software"), is owned by Yahesh M ("the Owner").
+The source code is published so that people can see how Pacer works and
+check that it is safe. It is NOT open source. Publishing it does not give
+anyone ownership of it or permission to reuse it.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. What you may do
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+   a. Read. You may view and read the source code in this repository.
+
+   b. Use the app. You may download official Pacer releases from this
+      repository's Releases page, the official Pacer website
+      (https://yaheshmaheshwaran.github.io/Claude-limit-tracker/) or the
+      official Pacer Homebrew tap, and use them free of charge, for personal
+      or work purposes, on any number of computers you own or control.
+
+   c. Check it. You may build the unmodified source code on your own
+      computer only to check that it does what the official app does. You
+      may not share, distribute or keep using anything you build this way.
+
+   d. Fork on GitHub. GitHub's Terms of Service let users view and fork
+      public repositories on GitHub. A fork gives you no rights beyond the
+      ones in this license.
+
+2. What you may not do
+
+   Unless the Owner has given you permission in writing, you may not:
+
+   a. copy or reuse the Software, or any part of it (code, designs, icons,
+      images or text), in any other project;
+   b. modify, adapt or translate the Software, or create derivative works
+      from it;
+   c. build, publish or distribute a new app, product or service based on
+      the Software, including a renamed or rebranded version of it;
+   d. distribute, sublicense, sell, rent, lease or host the Software, in
+      source or compiled form, including by re-uploading Pacer's release
+      files anywhere else;
+   e. use the name "Pacer", its icon or its look in a way that suggests that
+      your work is Pacer or comes from the Owner;
+   f. remove or change any copyright, license or attribution notice;
+   g. use the Software, or any part of it, to train or improve machine
+      learning models or AI systems.
+
+3. Ownership
+
+   The Owner keeps all rights, title and interest in the Software, including
+   copyright and all other intellectual property rights. Nothing in this
+   license transfers ownership to you. Any right not expressly given to you
+   in this license is reserved by the Owner.
+
+4. Contributions
+
+   If you send a contribution (for example a pull request, patch or code in
+   an issue), you confirm that you have the right to send it, and you give
+   the Owner a perpetual, worldwide, irrevocable, royalty-free license to
+   use, modify, relicense and distribute it as part of the Software or
+   otherwise. Sending a contribution gives you no rights in the Software.
+
+5. Third-party components
+
+   Parts of the Software made by others, such as the Sparkle update
+   framework, remain under their own licenses. This license does not apply
+   to them.
+
+6. Earlier versions
+
+   Code and releases published in this repository before this license was
+   added (up to and including version 1.5.0) were licensed under the MIT
+   License. Anyone who obtained a copy of those earlier versions keeps the
+   rights the MIT License gave them for that copy. This license applies to
+   everything published after it was added.
+
+7. Ending this license
+
+   If you break any term of this license, your rights under it end
+   automatically and at once. You must then stop using the Software and
+   delete any copies of it that you have.
+
+8. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   OWNER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+9. Permission requests
+
+   To ask for any permission this license does not give, open an issue at
+   https://github.com/yaheshmaheshwaran/Claude-limit-tracker/issues.
+
+Pacer is an independent, unofficial app. It is not affiliated with,
+endorsed by or supported by Anthropic. "Claude" is a trademark of Anthropic.

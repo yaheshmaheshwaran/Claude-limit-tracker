@@ -40,7 +40,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Pacer — unofficial usage monitor for Claude. Not affiliated with Anthropic.</string>
+	<string>© 2026 Yahesh M. All rights reserved. Pacer is an unofficial usage monitor for Claude, not affiliated with Anthropic.</string>
 	<key>PulseAppGroup</key>
 	<string>$(APP_GROUP_ID)</string>
 	<key>SUFeedURL</key>
